@@ -1,0 +1,214 @@
+.gm-welcome-container {
+  box-sizing: border-box;
+  margin: 35px 35px 35px 10px; }
+  .gm-welcome-container h1,
+  .gm-welcome-container h2,
+  .gm-welcome-container p {
+    margin: 0; }
+  .gm-welcome-container * {
+    box-sizing: border-box; }
+
+.gm-welcome-body {
+  box-shadow: 0 0 21px rgba(1, 2, 2, 0.12);
+  background-color: #f7f7f7;
+  max-width: 1072px;
+  position: relative;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -ms-flex-direction: column;
+      flex-direction: column; }
+
+.gm-welcome-header {
+  padding: 45px 23px 0 39px;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-pack: justify;
+      justify-content: space-between;
+  -ms-flex-align: center;
+      align-items: center;
+  margin-bottom: 118px; }
+  .gm-welcome-header__logo {
+    position: relative;
+    margin-right: 53px; }
+    .gm-welcome-header__logo img {
+      width: 100%;
+      max-width: 210px; }
+    .gm-welcome-header__logo span {
+      position: absolute;
+      left: 60px;
+      bottom: -4px;
+      color: #a51960;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1; }
+  .gm-welcome-header__title {
+    color: #444;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 25px; }
+    .gm-welcome-header__title span {
+      font-weight: 600; }
+  .gm-welcome-header__version {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    border-radius: 3px;
+    background-color: #0000;
+    background-image: linear-gradient(68deg, #ce203a 0%, #620ea0 100%);
+    padding: 6px 13px;
+    -ms-flex-item-align: start;
+        align-self: flex-start; }
+
+.gm-welcome-top-block {
+  display: -ms-flexbox;
+  display: flex;
+  position: relative;
+  padding-left: 45px;
+  margin-bottom: 126px; }
+  .gm-welcome-top-block__txt {
+    color: #444;
+    max-width: 533px; }
+    .gm-welcome-top-block__txt h2 {
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 25px;
+      margin-bottom: 19px; }
+    .gm-welcome-top-block__txt p {
+      font-size: 18px;
+      line-height: 25px; }
+  .gm-welcome-top-block__img {
+    position: absolute;
+    right: 20px;
+    top: -130px; }
+
+.gm-welcome-tiles {
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-column-gap: 12px;
+  margin-bottom: 87px;
+  position: relative; }
+
+.gm-welcome-tile {
+  background-color: #fff;
+  padding: 45px 23px 20px 36px;
+  color: #444;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+      flex-direction: column; }
+  .gm-welcome-tile h2 {
+    font-weight: 700;
+    font-size: 19px;
+    margin-bottom: 21px; }
+  .gm-welcome-tile p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    -ms-flex: 1;
+        flex: 1; }
+  .gm-welcome-tile__link {
+    border-radius: 3px;
+    background-color: #448aff;
+    color: #fff !important;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 13px 15px;
+    -ms-flex-item-align: end;
+        align-self: flex-end; }
+
+.gm-welcome-comparision {
+  padding: 0 20px; }
+  .gm-welcome-comparision h2 {
+    text-align: center;
+    color: #444;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 30px;
+    margin-bottom: 10px; }
+    .gm-welcome-comparision h2 span {
+      color: #b11b55; }
+  .gm-welcome-comparision p {
+    text-align: center;
+    color: #444;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 30px;
+    margin-bottom: 57px; }
+
+.gm-welcome-comparision-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-column-gap: 3px;
+  margin-bottom: 60px; }
+  .gm-welcome-comparision-grid__item {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+        align-items: center;
+    background-color: #fff;
+    font-size: 15px; }
+  .gm-welcome-comparision-grid__item:not(.gm-welcome-comparision-grid__feature) {
+    -ms-flex-pack: center;
+        justify-content: center;
+    padding-top: 10px;
+    padding-bottom: 10px; }
+  .gm-welcome-comparision-grid__feature {
+    padding-left: 25px;
+    padding-right: 25px; }
+  .gm-welcome-comparision-grid__feature:nth-child(odd) {
+    background-color: #e8e8e8; }
+  .gm-welcome-comparision-grid__free:nth-child(even) {
+    background-color: #e8e8e8; }
+  .gm-welcome-comparision-grid__premium:nth-child(odd) {
+    background-color: #fdf8d3; }
+  .gm-welcome-comparision-grid__free {
+    color: #d07582;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 15px; }
+  .gm-welcome-comparision-grid__title {
+    color: #444;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding-top: 25px;
+    padding-bottom: 25px; }
+  .gm-welcome-comparision-grid__title.gm-welcome-comparision-grid__premium {
+    color: #fff;
+    background-color: #ffb11a;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-align: center;
+        align-items: center;
+    -ms-flex-pack: center;
+        justify-content: center; }
+    .gm-welcome-comparision-grid__title.gm-welcome-comparision-grid__premium .gm-gui-icon {
+      font-size: 25px;
+      margin-right: 7px;
+      position: relative;
+      top: -6px; }
+
+.bg-welcome-buy-btn {
+  box-shadow: 0 14px 64px rgba(0, 0, 0, 0.21);
+  border-radius: 38px;
+  background-color: #fdfdfd;
+  background-image: linear-gradient(-75deg, #44a7fc 0%, #44a7fc 8%, #00d9f8 100%);
+  color: #fff !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 32px 60px;
+  text-decoration: none;
+  text-align: center;
+  -ms-flex-item-align: center;
+      align-self: center;
+  margin-bottom: 60px; }
