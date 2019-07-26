@@ -462,7 +462,6 @@ return array(
 			'sub_level_background_color_hover'             => array(
 				'title'   => esc_html__( 'Submenu item hover background color', 'groovy-menu' ),
 				'type'    => 'colorpicker',
-				'default' => null,
 				'alpha'   => true,
 			),
 			'sub_item_text_start'                          => array(
@@ -633,7 +632,7 @@ return array(
 				'condition' => array( 'header.style', 'in', array( '1' ) ),
 			),
 			'mega_menu_show_links_bottom_border'           => array(
-				'title'     => esc_html__( 'Mega menu links bottom border', 'groovy-menu' ),
+				'title'     => esc_html__( 'Show mega menu links bottom border', 'groovy-menu' ),
 				'type'      => 'checkbox',
 				'default'   => false,
 				'condition' => array( 'header.style', 'in', array( '1' ) ),

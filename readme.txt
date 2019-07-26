@@ -4,14 +4,17 @@ Tags: mega menu, megamenu, navigation, mobile menu, drop down, menu, responsive,
 Requires at least: 4.9.7
 Tested up to: 5.2
 Requires PHP: 7.0
-Stable tag: 1.0.1
+Stable tag: 1.0.3
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
 Groovy menu is a modern customizable and flexible WordPress Mega Menu Plugin designed for creating mobile friendly menus with a lot of options.
 
 == Description ==
+[Groovy Menu Premium](https://codecanyon.net/item/groovy-menu-wordpress-mega-menu-plugin/23049456) | [Demo](http://groovymenu.grooni.com/) | [Documentation](https://grooni.com/docs/groovy-menu/) | [Video tutorials](https://www.youtube.com/channel/UCpbGGAUnqSLwCAoNgm5uAKg)
 Groovy Menu is a WordPress Mega Menu Plugin that will allows you easily add an awesome mega menu on your site. Is an easy to customize, just need to upload your logo and fit your own colors, fonts and sizes.
+https://youtu.be/w1SIBwMdfn8
+View more video tutorials: [Groovy Menu Free Tutorials](https://www.youtube.com/channel/UCpbGGAUnqSLwCAoNgm5uAKg)
 
 = Features =
 * Mega Menu
@@ -76,7 +79,7 @@ cases the working way to implement Groovy Menu on your website. The principle of
 Please read [this](https://grooni.com/docs/groovy-menu/global-settings-2/logo-settings/) article.
 
 == Additional Info ==
-The source code of the plugin can be found at [Bitbucket](https://bitbucket.org/grooni/groovy-menu-wp.org/src/master/)
+The source code of the plugin can be found at [GitHub](https://github.com/grooni/groovy-wordpress-mega-menu-plugin)
 
 == Screenshots ==
 1. Classic dropdown menu.
@@ -88,3 +91,6 @@ The source code of the plugin can be found at [Bitbucket](https://bitbucket.org/
 == Changelog ==
 = 1.0.1 =
 * Initial release.
+
+= 1.0.3 =
+* Fix: dropdown menu not closing while hovering on simple menu links.
