@@ -3300,7 +3300,8 @@
     margin-bottom: 25px;
     height: calc(100vh - 50px); }
   .gm-modal--icons .gm-modal {
-    background-color: #f7f7f7; }
+    background-color: #f7f7f7;
+    overflow: auto; }
 
 .toplevel_page_groovy_menu_settings .gm-modal--icons.tingle-modal {
   background-color: transparent; }
