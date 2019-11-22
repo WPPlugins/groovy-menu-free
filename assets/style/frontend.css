@@ -2921,15 +2921,19 @@ GROOVY SEARCH
       flex-grow: 1; }
   .gm-search:not(.fullscreen) .gm-search__input::-webkit-input-placeholder {
     color: #b0b0b0;
+    -webkit-transition: color 0.2s;
     transition: color 0.2s; }
   .gm-search:not(.fullscreen) .gm-search__input::-moz-placeholder {
     color: #b0b0b0;
+    -moz-transition: color 0.2s;
     transition: color 0.2s; }
   .gm-search:not(.fullscreen) .gm-search__input:-ms-input-placeholder {
     color: #b0b0b0;
+    -ms-transition: color 0.2s;
     transition: color 0.2s; }
   .gm-search:not(.fullscreen) .gm-search__input::-ms-input-placeholder {
     color: #b0b0b0;
+    -ms-transition: color 0.2s;
     transition: color 0.2s; }
   .gm-search:not(.fullscreen) .gm-search__input::placeholder {
     color: #b0b0b0;

@@ -1,10 +1,10 @@
 === Groovy Menu (free) ===
-Contributors: Grooni, di_skyer
+Contributors: Grooni
 Tags: mega menu, megamenu, navigation, mobile menu, drop down, menu, responsive, responsive menu, sticky menu, vertical menu, horizontal menu, ajax cart
 Requires at least: 4.9.7
 Tested up to: 5.3
 Requires PHP: 7.0
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -90,6 +90,12 @@ The source code of the plugin can be found at [GitHub](https://github.com/grooni
 5. Mega menu with menu blocks.
 
 == Changelog ==
+
+= 1.0.9 =
+* Add: Added an option "General" > "Submenu" > "Show Mega Menu titles as regular menu items" to the preset settings. Which will allow you to display the links and badges for Mega Menu titles.
+* Add: Integration into the "Theme Locations"
+* Fix: Now the output of echo when the Actions from Header.php are working will be displayed in the markup location match to the action
+* Add: Added 4 new actions for working in the toolbar
 
 = 1.0.8 =
 * Fix: check empty nav_menu list when get Global settings translations
