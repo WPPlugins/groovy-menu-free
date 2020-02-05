@@ -3502,7 +3502,38 @@ a:focus {
     padding: 15px 0;
     font-size: 10px; } }
 
-.gm-gui-save-btn:hover {
+.gm-gui__export-button,
+.gm-gui__import-button {
+  display: block;
+  padding: 7px 20px;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+      -ms-user-select: none;
+          user-select: none;
+  transition: background-color linear 0.3s;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: white;
+  border: none;
+  background-color: #393b3f;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4 !important; }
+  .gm-gui__export-button:hover, .gm-gui__export-button:focus,
+  .gm-gui__import-button:hover,
+  .gm-gui__import-button:focus {
+    color: white; }
+
+.gm-gui__import-button {
+  margin-top: 15px; }
+
+.gm-gui-save-btn:hover,
+.gm-gui__export-button:hover {
   background-color: #448aff; }
 
 .gm-gui-restore-section-btn:hover {
@@ -4276,6 +4307,10 @@ RESPONSIVE
   .gm-gui__nav-tabs__item__anchor {
     background-color: #242930; } }
 
+@media (max-width: 1178px) {
+  .gm-gui__module__range__input {
+    margin-top: 20px; } }
+
 @media (max-width: 480px) {
   .gm-gui-container {
     margin-right: 10px;
@@ -4461,7 +4496,7 @@ GROOVY DASHBOARD HEADER
 
 .gm-dashboard__global-settings-btn {
   height: 52px;
-  width: 196px;
+  width: 210px;
   margin: 0;
   padding: 0 13px 0 19px;
   cursor: pointer;
@@ -4654,10 +4689,25 @@ GROOVY DASHBOARD PRESET
   max-height: 138px;
   background-image: url(../images/pattern-preview.png); }
 
+.crane-groovy-menu-select-wrapper .preset-title {
+  width: 100% !important;
+  box-sizing: border-box; }
+
+.crane-groovy-menu-select-wrapper .preset-opts__dropdown {
+  width: 35px !important; }
+
 .groovy-menu-redux-current > .preset {
   padding: 0;
   width: auto;
   max-width: 390px; }
+
+.preset--add-template.preset--not-allowed .preset-title__alpha {
+  white-space: normal;
+  text-transform: initial !important;
+  font-weight: normal !important;
+  max-width: 80%;
+  margin-left: auto;
+  margin-right: auto; }
 
 .preset--default .preset-placeholder::after {
   position: absolute;
@@ -4679,6 +4729,21 @@ GROOVY DASHBOARD PRESET
   .preset-comparision .preset-inner .preset-placeholder .preset-placeholder-inner a {
     text-decoration: none;
     color: #686868; }
+  .preset--create-new .preset-inner .preset-placeholder .gm-gui-icon,
+  .preset--add-template .preset-inner .preset-placeholder .gm-gui-icon,
+  .preset--import .preset-inner .preset-placeholder .gm-gui-icon,
+  .preset-comparision .preset-inner .preset-placeholder .gm-gui-icon {
+    display: block;
+    margin-bottom: 12px; }
+  .preset--create-new .preset-inner .preset-placeholder .preset-title__alpha,
+  .preset--add-template .preset-inner .preset-placeholder .preset-title__alpha,
+  .preset--import .preset-inner .preset-placeholder .preset-title__alpha,
+  .preset-comparision .preset-inner .preset-placeholder .preset-title__alpha {
+    text-transform: uppercase;
+    color: #686868;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 15px; }
   .preset--create-new .preset-inner .preset-placeholder .preset-title__beta,
   .preset--add-template .preset-inner .preset-placeholder .preset-title__beta,
   .preset--import .preset-inner .preset-placeholder .preset-title__beta,
@@ -5251,6 +5316,11 @@ INTEGRATION DASHBOARD
   margin: 3px 10px 0 0;
   font-size: 19px; }
 
+.gm-badge-image-preview img,
+.gm-thumb-image-preview img {
+  max-width: 390px;
+  max-height: 390px; }
+
 .menu-item-depth-0 .menu-item-settings .gm-show-featured-image-wrapper {
   display: none; }
 
@@ -5269,6 +5339,15 @@ INTEGRATION DASHBOARD
   max-height: 150px; }
 
 .gm-msg-link-widgets {
+  display: none; }
+
+.gm-badge-image-preview,
+.gm-thumb-image-preview {
+  display: block;
+  margin-top: 10px; }
+
+.gm-badge-field,
+.gm-thumb-field {
   display: none; }
 
 .gm-fat-label {
@@ -5336,25 +5415,3 @@ INTEGRATION DASHBOARD
 
 .gm-debug-log-item .num {
   padding: 0 20px 0 0; }
-
-#toplevel_page_groovy_menu_welcome li:last-child {
-  position: relative; }
-  #toplevel_page_groovy_menu_welcome li:last-child a {
-    padding-left: 35px !important; }
-  #toplevel_page_groovy_menu_welcome li:last-child::after {
-    position: absolute;
-    left: 14px;
-    top: 5px;
-    color: #f9b000;
-    font-size: 14px;
-    text-transform: none;
-    font-family: 'groovy-gui' !important;
-    font-weight: normal;
-    font-style: normal;
-    font-variant: normal;
-    line-height: 1;
-    /* Better Font Rendering =========== */
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    speak: none;
-    content: "\e900"; }
