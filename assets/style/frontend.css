@@ -2439,6 +2439,12 @@
 .gm-navbar li {
   margin: unset; }
 
+.gm-navbar .wpml-ls {
+  width: auto;
+  max-width: -webkit-max-content;
+  max-width: -moz-max-content;
+  max-width: max-content; }
+
 .gm-grid-container {
   width: 100%;
   padding-right: 15px;
@@ -3242,6 +3248,9 @@ MEGA DROPDOWN
   right: 0;
   left: 0;
   margin: 0 auto; }
+
+.gm-main-menu-wrapper .gm-plain-list-menu-wrapper {
+  padding-left: 1em; }
 
 .gm-main-menu-wrapper .gm-mega-menu__item__title {
   padding-top: 12px;
