@@ -3184,7 +3184,7 @@ a[href='#disabled'].gm-minicart-link {
 /***********************************
 DROPDOWN HOVER STYLES
 ***********************************/
-.gm-dropdown-hover-style-shift-right .gm-dropdown-menu .gm-menu-item:hover > a .gm-menu-item__txt-wrapper {
+.gm-dropdown-hover-style-shift-right .gm-dropdown-menu .gm-menu-item:hover > .gm-anchor .gm-menu-item__txt-wrapper {
   -webkit-transform: translateX(25px);
           transform: translateX(25px); }
 
@@ -3360,7 +3360,7 @@ NAVBAR GENERAL STYLES
     line-height: 1.4; }
   .gm-main-menu-wrapper .menu-item-has-children .gm-menu-item__link {
     padding-right: 0; }
-  .gm-main-menu-wrapper .gm-navbar-nav > .gm-menu-item > a {
+  .gm-main-menu-wrapper .gm-navbar-nav > .gm-menu-item > .gm-anchor {
     display: -ms-flexbox;
     display: flex;
     width: 100%;
@@ -3386,7 +3386,7 @@ NAVBAR GENERAL STYLES
     color: inherit; }
   .gm-main-menu-wrapper .gm-dropdown-menu-wrapper {
     top: 0; }
-  .gm-main-menu-wrapper .gm-dropdown-menu > li:last-of-type > a {
+  .gm-main-menu-wrapper .gm-dropdown-menu > li:last-of-type > .gm-anchor {
     border-bottom: none !important; }
   .gm-main-menu-wrapper .gm-dropdown:not(.mega-gm-dropdown) {
     position: relative; }
@@ -3440,7 +3440,7 @@ NAVBAR GENERAL STYLES
   font-size: 16px;
   line-height: 1; }
 
-.gm-navbar.gm-navbar--hide-gm-caret .gm-navbar-nav > .gm-menu-item > a > .gm-caret {
+.gm-navbar.gm-navbar--hide-gm-caret .gm-navbar-nav > .gm-menu-item > .gm-anchor > .gm-caret {
   display: none; }
 
 .gm-menu-btn {
@@ -3448,9 +3448,9 @@ NAVBAR GENERAL STYLES
   -ms-flex-align: center;
       align-items: center; }
 
-.gm-navbar--has-divider .gm-navbar-nav > li:not(:last-of-type) > a {
+.gm-navbar--has-divider .gm-navbar-nav > li:not(:last-of-type) > .gm-anchor {
   position: relative; }
-  .gm-navbar--has-divider .gm-navbar-nav > li:not(:last-of-type) > a::before {
+  .gm-navbar--has-divider .gm-navbar-nav > li:not(:last-of-type) > .gm-anchor::before {
     position: absolute;
     width: 1px;
     height: 30px;

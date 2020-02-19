@@ -3980,6 +3980,9 @@ GROOVY MENU SELECT
   border: 1px solid #ddd;
   font-size: 16px; }
 
+.gm-gui__module .gm-gui__header-types__options__list .select {
+  min-width: 150px; }
+
 .select-styled {
   position: static;
   top: 0;
@@ -4032,6 +4035,14 @@ GROOVY MENU SELECT
       background: #448aff; }
     .select-options li[rel='hide'] {
       display: none; }
+
+@media (max-width: 1178px) {
+  #gm-gui__header-types .gm-gui__header-types__options__list .select {
+    min-width: 250px;
+    margin-right: 60px;
+    margin-bottom: 4px; }
+  #gm-gui__header-types .gm-gui__header-types__options__align {
+    margin-left: 0; } }
 
 /***************************************
 CODEMIRROR styles
@@ -4298,7 +4309,7 @@ RESPONSIVE
 ***************************************/
 @media (max-width: 768px) {
   .gm-gui__tab-panes {
-    margin-left: auto; }
+    margin-left: 137px; }
   .gm-gui-nav-wrapper {
     float: none;
     width: 100%; }
@@ -4410,6 +4421,39 @@ CHOICES
 ***************************************/
 .choices__list--dropdown .choices__item--selectable {
   padding: 10px; }
+
+/***************************************
+SAVE SPINNER
+***************************************/
+@-webkit-keyframes gm-three-quarters-spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg); }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg); } }
+@keyframes gm-three-quarters-spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg); }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg); } }
+
+/* :not(:required) hides this rule from IE9 and below */
+.gm-three-quarters-spinner:not(:required) {
+  -webkit-animation: gm-three-quarters-spinner 1750ms infinite linear;
+          animation: gm-three-quarters-spinner 1750ms infinite linear;
+  border: 3px solid #ff4;
+  border-right-color: transparent;
+  border-radius: 14px;
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  text-indent: -9999px;
+  width: 18px;
+  height: 18px; }
 
 /***************************************
 GROOVY DASHBOARD GENERAL SETTINGS
@@ -5352,6 +5396,14 @@ INTEGRATION DASHBOARD
 
 .gm-fat-label {
   font-weight: bold; }
+
+.gm-badge-field .wp-picker-container .color-alpha,
+.gm-badge-field .wp-picker-container .wp-color-result-text {
+  min-height: 28px; }
+
+.gm-badge-field .wp-picker-container .wp-picker-clear {
+  min-height: 28px;
+  margin: 1px 0 0 6px; }
 
 .gm-debug-log-hidden {
   display: none !important; }
