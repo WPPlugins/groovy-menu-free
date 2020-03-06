@@ -2991,6 +2991,12 @@ GROOVY CART
 .gm-main-menu-wrapper .gm-minicart-icon-wrapper > .gm-minicart__txt {
   font-size: 11px; }
 
+.gm-navbar--align-right .gm-main-menu-wrapper .gm-minicart .gm-minicart-dropdown {
+  position: absolute;
+  right: auto;
+  left: 5px;
+  width: 280px; }
+
 .gm-cart-counter {
   position: absolute;
   top: -23px;
@@ -3020,8 +3026,7 @@ GROOVY CART
     padding-left: 80px;
     min-height: 85px;
     box-sizing: content-box;
-    line-height: 1.5;
-    margin-bottom: 0 !important; }
+    line-height: 1.5; }
     .gm-main-menu-wrapper .gm-minicart-dropdown .woocommerce-mini-cart-item:not(:last-of-type) {
       margin-bottom: 20px !important; }
     .gm-main-menu-wrapper .gm-minicart-dropdown .woocommerce-mini-cart-item .remove {
@@ -3045,6 +3050,11 @@ GROOVY CART
         position: absolute;
         top: 0;
         left: 0; }
+    .gm-main-menu-wrapper .gm-minicart-dropdown .woocommerce-mini-cart-item > img {
+      width: 68px;
+      position: absolute;
+      top: 0;
+      left: 0; }
     .gm-main-menu-wrapper .gm-minicart-dropdown .woocommerce-mini-cart-item .variation {
       margin-right: 20px; }
       .gm-main-menu-wrapper .gm-minicart-dropdown .woocommerce-mini-cart-item .variation dt,
@@ -3109,6 +3119,14 @@ GROOVY CART
     margin-right: 0; }
 
 /* rtl:end:ignore */
+/* mobile counter view fix */
+.gm-navigation-drawer .gm-badge {
+  position: relative;
+  overflow: visible; }
+
+.gm-navigation-drawer .gm-badge .gm-cart-counter {
+  right: -20px; }
+
 /***********************************
 WPML
 ***********************************/
