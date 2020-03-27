@@ -18,12 +18,15 @@ body {
   display: none; }
 
 .gm-preload {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
-  -ms-flex-pack: center;
-      justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
   position: fixed;
   left: 0;
   right: 0;
@@ -34,6 +37,8 @@ body {
   opacity: 1;
   z-index: 9999999;
   /* Higher than anything else in the document */
+  -webkit-transition: opacity 0.2s, visibility 0.2s;
+  -o-transition: opacity 0.2s, visibility 0.2s;
   transition: opacity 0.2s, visibility 0.2s; }
 
 .gm-loaded {
@@ -43,6 +48,8 @@ body {
 .gm-preview {
   visibility: hidden;
   opacity: 0;
+  -webkit-transition: opacity 0.2s, visibility 0.2s;
+  -o-transition: opacity 0.2s, visibility 0.2s;
   transition: opacity 0.2s, visibility 0.2s; }
 
 .gm-preview-ready {
@@ -171,6 +178,8 @@ body.bg--transparent {
           transform: none !important; }
 
 .gm-screenshot-action .gm-dropdown-menu {
+  -webkit-transition: none !important;
+  -o-transition: none !important;
   transition: none !important; }
 
 .woocommerce-mini-cart__empty-message {

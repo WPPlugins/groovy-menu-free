@@ -3,7 +3,8 @@
 /* == tingle v0.14.0 */
 /* ----------------------------------------------------------- */
 .tingle-modal * {
-  box-sizing: border-box; }
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box; }
 
 .tingle-modal {
   position: fixed;
@@ -13,12 +14,16 @@
   left: 0;
   z-index: 1000;
   display: -ms-flexbox;
+  display: -webkit-box;
   display: flex;
   visibility: hidden;
   -ms-flex-direction: column;
-  flex-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+          flex-direction: column;
   -ms-flex-align: center;
-  align-items: center;
+  -webkit-box-align: center;
+          align-items: center;
   overflow: hidden;
   -webkit-overflow-scrolling: touch;
   background: rgba(0, 0, 0, 0.8);
@@ -28,7 +33,9 @@
   -ms-user-select: none;
   user-select: none;
   cursor: pointer;
+  -webkit-transition: -webkit-transform .2s ease;
   transition: -webkit-transform .2s ease;
+  -o-transition: transform .2s ease;
   transition: transform .2s ease;
   transition: transform .2s ease, -webkit-transform .2s ease; }
 
@@ -60,6 +67,8 @@
   font-family: monospace;
   line-height: 1;
   cursor: pointer;
+  -webkit-transition: color .3s ease;
+  -o-transition: color .3s ease;
   transition: color .3s ease; }
 
 .tingle-modal__closeLabel {
@@ -79,7 +88,9 @@
   background: #fff;
   opacity: 1;
   cursor: auto;
+  -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transition: -webkit-transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  -o-transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), -webkit-transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   -webkit-transform: scale(0.8);
@@ -107,6 +118,8 @@
   /* TODO : find a better way */
   z-index: 10001;
   opacity: 1;
+  -webkit-transition: bottom .3s ease-in-out .3s;
+  -o-transition: bottom .3s ease-in-out .3s;
   transition: bottom .3s ease-in-out .3s; }
 
 /* state
@@ -144,7 +157,8 @@
   padding: 1rem 2rem;
   border: none;
   background-color: grey;
-  box-shadow: none;
+  -webkit-box-shadow: none;
+          box-shadow: none;
   color: #fff;
   vertical-align: middle;
   text-decoration: none;
@@ -152,6 +166,8 @@
   font-family: inherit;
   line-height: normal;
   cursor: pointer;
+  -webkit-transition: background-color .4s ease;
+  -o-transition: background-color .4s ease;
   transition: background-color .4s ease; }
 
 .tingle-btn--primary {
@@ -200,7 +216,8 @@
     height: 60px;
     border: none;
     background-color: #2c3e50;
-    box-shadow: none;
+    -webkit-box-shadow: none;
+            box-shadow: none;
     color: #fff;
     line-height: 55px; }
   .tingle-modal__closeLabel {
@@ -2609,7 +2626,8 @@
   opacity: 1; }
 
 .choices[data-type*="select-one"] .choices__button:focus {
-  box-shadow: 0px 0px 0px 2px #00BCD4; }
+  -webkit-box-shadow: 0px 0px 0px 2px #00BCD4;
+          box-shadow: 0px 0px 0px 2px #00BCD4; }
 
 .choices[data-type*="select-one"]:after {
   content: "";
@@ -2871,7 +2889,8 @@
   -webkit-transform: translateY(0);
           transform: translateY(0); }
   .pickr * {
-    box-sizing: border-box; }
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box; }
 
 .pickr .pcr-button {
   position: relative;
@@ -2883,6 +2902,8 @@
   border-radius: 0.15em;
   background: url('data:image/svg+xml;utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" stroke="%2342445A" stroke-width="5px" stroke-linecap="round"><path d="M45,45L5,5"></path><path d="M45,5L5,45"></path></svg>') no-repeat center;
   background-size: 0;
+  -webkit-transition: all 0.3s;
+  -o-transition: all 0.3s;
   transition: all 0.3s; }
   .pickr .pcr-button::before {
     position: absolute;
@@ -2904,6 +2925,8 @@
     left: 0;
     height: 100%;
     width: 100%;
+    -webkit-transition: background 0.3s;
+    -o-transition: background 0.3s;
     transition: background 0.3s;
     background: currentColor;
     border-radius: 0.15em; }
@@ -2912,7 +2935,8 @@
     .pickr .pcr-button.clear::before {
       opacity: 0; }
     .pickr .pcr-button.clear:focus {
-      box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px currentColor; }
+      -webkit-box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px currentColor;
+              box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px currentColor; }
   .pickr .pcr-button.disabled {
     cursor: not-allowed; }
 
@@ -2927,17 +2951,22 @@
   .pickr button:focus,
   .pcr-app input:focus,
   .pcr-app button:focus {
-    box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px currentColor; }
+    -webkit-box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px currentColor;
+            box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px currentColor; }
 
 .pcr-app {
   position: fixed;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-direction: column;
-      flex-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
   z-index: 10000;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
-  box-shadow: 0 0.15em 1.5em 0 rgba(0, 0, 0, 0.1), 0 0 1em 0 rgba(0, 0, 0, 0.03);
+  -webkit-box-shadow: 0 0.15em 1.5em 0 rgba(0, 0, 0, 0.1), 0 0 1em 0 rgba(0, 0, 0, 0.03);
+          box-shadow: 0 0.15em 1.5em 0 rgba(0, 0, 0, 0.1), 0 0 1em 0 rgba(0, 0, 0, 0.03);
   width: 28.5em;
   max-width: 95vw;
   padding: 0.8em;
@@ -2945,6 +2974,8 @@
   background: #fff;
   opacity: 0;
   visibility: hidden;
+  -webkit-transition: opacity 0.3s;
+  -o-transition: opacity 0.3s;
   transition: opacity 0.3s;
   left: 0;
   top: 0; }
@@ -2953,6 +2984,7 @@
     opacity: 1; }
 
 .pcr-app .pcr-swatches {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
@@ -2963,8 +2995,9 @@
   @supports (display: grid) {
     .pcr-app .pcr-swatches {
       display: grid;
-      -ms-flex-align: center;
-          align-items: center;
+      -webkit-box-align: center;
+          -ms-flex-align: center;
+              align-items: center;
       -ms-flex-pack: distribute;
           justify-content: space-around;
       grid-template-columns: repeat(auto-fit, 1.75em); } }
@@ -2978,6 +3011,8 @@
     -ms-flex-negative: 0;
         flex-shrink: 0;
     justify-self: center;
+    -webkit-transition: all 0.15s;
+    -o-transition: all 0.15s;
     transition: all 0.15s;
     overflow: hidden;
     background: transparent;
@@ -3003,18 +3038,21 @@
       background: currentColor;
       border: 1px solid rgba(0, 0, 0, 0.05);
       border-radius: 0.15em;
-      box-sizing: border-box; }
+      -webkit-box-sizing: border-box;
+              box-sizing: border-box; }
     .pcr-app .pcr-swatches > button:hover {
       -webkit-filter: brightness(1.05);
               filter: brightness(1.05); }
 
 .pcr-app .pcr-interaction {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap;
-  -ms-flex-align: center;
-      align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   margin: 0 -0.2em 0 -0.2em; }
   .pcr-app .pcr-interaction > * {
     margin: 0 0.2em; }
@@ -3026,6 +3064,8 @@
     color: #75797e;
     background: #f1f3f4;
     border-radius: 0.15em;
+    -webkit-transition: all 0.15s;
+    -o-transition: all 0.15s;
     transition: all 0.15s;
     padding: 0.45em 0.5em;
     margin-top: 0.75em; }
@@ -3033,13 +3073,17 @@
       -webkit-filter: brightness(0.975);
               filter: brightness(0.975); }
     .pcr-app .pcr-interaction input:focus {
-      box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px rgba(66, 133, 244, 0.75); }
+      -webkit-box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px rgba(66, 133, 244, 0.75);
+              box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px rgba(66, 133, 244, 0.75); }
   .pcr-app .pcr-interaction .pcr-result {
     color: #75797e;
     text-align: left;
-    -ms-flex: 1 1 8em;
-        flex: 1 1 8em;
+    -webkit-box-flex: 1;
+        -ms-flex: 1 1 8em;
+            flex: 1 1 8em;
     min-width: 8em;
+    -webkit-transition: all 0.2s;
+    -o-transition: all 0.2s;
     transition: all 0.2s;
     border-radius: 0.15em;
     background: #f1f3f4;
@@ -3069,15 +3113,19 @@
   .pcr-app .pcr-interaction .pcr-clear {
     background: #f44250; }
     .pcr-app .pcr-interaction .pcr-clear:focus {
-      box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px rgba(244, 66, 80, 0.75); }
+      -webkit-box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px rgba(244, 66, 80, 0.75);
+              box-shadow: 0 0 0 1px #f1f3f4, 0 0 0 3px rgba(244, 66, 80, 0.75); }
 
 .pcr-app .pcr-selection {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-pack: justify;
-      justify-content: space-between;
-  -ms-flex-positive: 1;
-      flex-grow: 1; }
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-flex: 1;
+      -ms-flex-positive: 1;
+          flex-grow: 1; }
   .pcr-app .pcr-selection .pcr-picker {
     position: absolute;
     height: 18px;
@@ -3092,12 +3140,16 @@
     position: relative;
     z-index: 1;
     width: 2em;
+    display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    -ms-flex-direction: column;
-        flex-direction: column;
-    -ms-flex-pack: justify;
-        justify-content: space-between;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+            justify-content: space-between;
     margin-right: 0.75em; }
     .pcr-app .pcr-selection .pcr-color-preview::before {
       position: absolute;
@@ -3112,7 +3164,11 @@
       z-index: -1; }
     .pcr-app .pcr-selection .pcr-color-preview .pcr-last-color {
       cursor: pointer;
+      -webkit-transition: background-color 0.3s, -webkit-box-shadow 0.3s;
+      transition: background-color 0.3s, -webkit-box-shadow 0.3s;
+      -o-transition: background-color 0.3s, box-shadow 0.3s;
       transition: background-color 0.3s, box-shadow 0.3s;
+      transition: background-color 0.3s, box-shadow 0.3s, -webkit-box-shadow 0.3s;
       border-radius: 0.15em 0.15em 0 0;
       z-index: 2; }
     .pcr-app .pcr-selection .pcr-color-preview .pcr-current-color {
@@ -3130,10 +3186,13 @@
        -moz-user-select: none;
         -ms-user-select: none;
             user-select: none;
+    display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    -ms-flex-direction: column;
-        flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
     cursor: grab;
     cursor: -webkit-grab; }
     .pcr-app .pcr-selection .pcr-color-palette:active,
@@ -3146,8 +3205,9 @@
     height: 8em;
     z-index: 1; }
     .pcr-app .pcr-selection .pcr-color-palette .pcr-palette {
-      -ms-flex-positive: 1;
-          flex-grow: 1;
+      -webkit-box-flex: 1;
+          -ms-flex-positive: 1;
+              flex-grow: 1;
       border-radius: 0.15em; }
       .pcr-app .pcr-selection .pcr-color-palette .pcr-palette::before {
         position: absolute;
@@ -3171,12 +3231,17 @@
     .pcr-app .pcr-selection .pcr-color-chooser .pcr-slider,
     .pcr-app .pcr-selection .pcr-color-opacity .pcr-slider {
       width: 8px;
-      -ms-flex-positive: 1;
-          flex-grow: 1;
+      -webkit-box-flex: 1;
+          -ms-flex-positive: 1;
+              flex-grow: 1;
       border-radius: 50em; }
   .pcr-app .pcr-selection .pcr-color-chooser .pcr-slider {
+    background: -webkit-gradient(linear, left top, left bottom, from(red), color-stop(yellow), color-stop(lime), color-stop(cyan), color-stop(blue), color-stop(magenta), to(red));
+    background: -o-linear-gradient(top, red, yellow, lime, cyan, blue, magenta, red);
     background: linear-gradient(to bottom, red, yellow, lime, cyan, blue, magenta, red); }
   .pcr-app .pcr-selection .pcr-color-opacity .pcr-slider {
+    background: -webkit-gradient(linear, left top, left bottom, from(transparent), to(black)), url('data:image/svg+xml;utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path fill="white" d="M1,0H2V1H1V0ZM0,1H1V2H0V1Z"/><path fill="gray" d="M0,0H1V1H0V0ZM1,1H2V2H1V1Z"/></svg>');
+    background: -o-linear-gradient(top, transparent, black), url('data:image/svg+xml;utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path fill="white" d="M1,0H2V1H1V0ZM0,1H1V2H0V1Z"/><path fill="gray" d="M0,0H1V1H0V0ZM1,1H2V2H1V1Z"/></svg>');
     background: linear-gradient(to bottom, transparent, black), url('data:image/svg+xml;utf8, <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 2"><path fill="white" d="M1,0H2V1H1V0ZM0,1H1V2H0V1Z"/><path fill="gray" d="M0,0H1V1H0V0ZM1,1H2V2H1V1Z"/></svg>');
     background-size: 100%, 50%; }
 
@@ -3250,14 +3315,17 @@
     width: 100%;
     background: #f5f5f5; }
     .gm-modal .gm-modal-footer .btn-group {
+      display: -webkit-box;
       display: -ms-flexbox;
       display: flex;
-      -ms-flex-pack: end;
-          justify-content: flex-end; }
+      -webkit-box-pack: end;
+          -ms-flex-pack: end;
+              justify-content: flex-end; }
     .gm-modal .gm-modal-footer .btn-group .btn + .btn {
       margin-left: 10px; }
 
 .gm-modal-row {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   margin-right: -15px;
@@ -3386,13 +3454,16 @@ ICON FONT
 GROOVY MENU GENERAL SETTINGS
 ***************************************/
 .gm-gui-container * {
-  box-sizing: border-box; }
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box; }
 
 .gm-gui-container {
   position: relative;
   visibility: hidden;
   min-height: 795px;
   margin: 20px;
+  -webkit-transition: visibility 0.3s linear, opacity 0.3s linear;
+  -o-transition: visibility 0.3s linear, opacity 0.3s linear;
   transition: visibility 0.3s linear, opacity 0.3s linear;
   opacity: 0;
   color: #555;
@@ -3412,6 +3483,8 @@ GROOVY MENU GENERAL SETTINGS
     max-width: 100px;
     margin: 0;
     padding: 10px;
+    -webkit-transition: border-color ease-in-out 0.15s, color ease-in-out 0.15s;
+    -o-transition: border-color ease-in-out 0.15s, color ease-in-out 0.15s;
     transition: border-color ease-in-out 0.15s, color ease-in-out 0.15s;
     vertical-align: middle;
     color: #686868;
@@ -3419,7 +3492,8 @@ GROOVY MENU GENERAL SETTINGS
     border-radius: 2px;
     outline: 0;
     background-color: #fff;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+    -webkit-box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
     font-size: 14px; }
   .gm-gui-container .wp-color-result {
     height: 40px; }
@@ -3434,7 +3508,8 @@ GROOVY MENU GENERAL SETTINGS
 .gm-gui-nav-wrapper *,
 #gm-gui__header-types *,
 .gm-gui__tab-panes {
-  box-sizing: border-box; }
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box; }
 
 .gm-gui__brand-wrapper {
   position: relative;
@@ -3442,7 +3517,8 @@ GROOVY MENU GENERAL SETTINGS
   display: block;
   min-height: 90px;
   background-color: #448aff;
-  box-shadow: 0 0 21px rgba(1, 2, 2, 0.12); }
+  -webkit-box-shadow: 0 0 21px rgba(1, 2, 2, 0.12);
+          box-shadow: 0 0 21px rgba(1, 2, 2, 0.12); }
 
 .gm-gui__brand-logo {
   position: absolute;
@@ -3475,6 +3551,8 @@ GROOVY MENU GENERAL SETTINGS
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  -webkit-transition: background-color linear 0.3s;
+  -o-transition: background-color linear 0.3s;
   transition: background-color linear 0.3s;
   text-align: center;
   vertical-align: middle;
@@ -3495,7 +3573,8 @@ GROOVY MENU GENERAL SETTINGS
     background-color: #e43846; }
 
 a:focus {
-  box-shadow: none; }
+  -webkit-box-shadow: none;
+          box-shadow: none; }
 
 @media (max-width: 1199px) {
   .gm-gui__restore-btn {
@@ -3511,6 +3590,8 @@ a:focus {
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  -webkit-transition: background-color linear 0.3s;
+  -o-transition: background-color linear 0.3s;
   transition: background-color linear 0.3s;
   text-align: center;
   vertical-align: middle;
@@ -3548,6 +3629,7 @@ a:focus {
   clear: both; }
 
 .gm-gui-btn {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   width: 100%;
@@ -3555,6 +3637,8 @@ a:focus {
   margin-bottom: 5px;
   padding: 0 15px;
   cursor: pointer;
+  -webkit-transition: ease 0.2s;
+  -o-transition: ease 0.2s;
   transition: ease 0.2s;
   -webkit-transform: translateX(0);
           transform: translateX(0);
@@ -3588,18 +3672,23 @@ a:focus {
   margin-bottom: 15px;
   width: 280px;
   height: 80px;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-pack: center;
-      justify-content: center;
-  -ms-flex-align: center;
-      align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   background-color: #e6e6e6; }
 
 .gm-gui__font-preview {
   font-size: 20px;
   font-weight: 400;
   opacity: 1;
+  -webkit-transition: opacity 0.2s;
+  -o-transition: opacity 0.2s;
   transition: opacity 0.2s; }
   .gm-gui__font-preview--loading {
     opacity: 0; }
@@ -3638,6 +3727,8 @@ GROOVY MENU NAV (SIDEBAR)
   width: 100%;
   padding-top: 38px;
   padding-bottom: 38px;
+  -webkit-transition: all linear 0.3s;
+  -o-transition: all linear 0.3s;
   transition: all linear 0.3s;
   text-align: center;
   text-decoration: none;
@@ -3768,6 +3859,7 @@ GROOVY MENU TABS MODULE
 ***************************************/
 .gm-sublevel > .gm-gui__module,
 .groovy-tab-pane .gm-gui__module {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   padding-top: 15px;
@@ -3857,15 +3949,22 @@ GROOVY MENU SWITCH
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  -webkit-transition: padding 0.25s ease-in-out, -webkit-box-shadow 0.3s ease-in-out;
+  transition: padding 0.25s ease-in-out, -webkit-box-shadow 0.3s ease-in-out;
+  -o-transition: box-shadow 0.3s ease-in-out, padding 0.25s ease-in-out;
   transition: box-shadow 0.3s ease-in-out, padding 0.25s ease-in-out;
-  transition-delay: 0.1s, 0s;
+  transition: box-shadow 0.3s ease-in-out, padding 0.25s ease-in-out, -webkit-box-shadow 0.3s ease-in-out;
+  -webkit-transition-delay: 0.1s, 0s;
+       -o-transition-delay: 0.1s, 0s;
+          transition-delay: 0.1s, 0s;
   text-align: start;
   vertical-align: middle;
   border: none;
   border-radius: 1.55em;
   outline: 1px solid transparent !important;
   background: #ccc;
-  box-shadow: inset 0 0 0 0.2em darkgrey;
+  -webkit-box-shadow: inset 0 0 0 0.2em darkgrey;
+          box-shadow: inset 0 0 0 0.2em darkgrey;
   font-size: 10px;
   line-height: 3.1em;
   -webkit-appearance: none;
@@ -3876,8 +3975,11 @@ GROOVY MENU SWITCH
   /* Animations if supported */ }
   .gm-gui__module__switch-wrapper input[type='checkbox']:checked {
     padding-left: 2.9em !important;
-    transition-delay: 0s, 0s;
-    box-shadow: inset 0 0 0 1.77143em #448aff !important; }
+    -webkit-transition-delay: 0s, 0s;
+         -o-transition-delay: 0s, 0s;
+            transition-delay: 0s, 0s;
+    -webkit-box-shadow: inset 0 0 0 1.77143em #448aff !important;
+            box-shadow: inset 0 0 0 1.77143em #448aff !important; }
     .gm-gui__module__switch-wrapper input[type='checkbox']:checked::before {
       font-size: 10px; }
   .gm-gui__module__switch-wrapper input[type='checkbox'].hit {
@@ -3899,13 +4001,20 @@ GROOVY MENU SWITCH
     width: 2.7em;
     height: 2.7em;
     margin: 0.2em 0 0 0.2em;
+    -webkit-transition: all 0.1s ease 0.1s;
+    -o-transition: all 0.1s ease 0.1s;
     transition: all 0.1s ease 0.1s;
     border-radius: 1.35em;
     background-color: #fff;
-    box-shadow: 0 0.2em 0.4em 0 rgba(0, 0, 0, 0.2), 0 0 0.1em 0.1em rgba(0, 0, 0, 0.1); }
+    -webkit-box-shadow: 0 0.2em 0.4em 0 rgba(0, 0, 0, 0.2), 0 0 0.1em 0.1em rgba(0, 0, 0, 0.1);
+            box-shadow: 0 0.2em 0.4em 0 rgba(0, 0, 0, 0.2), 0 0 0.1em 0.1em rgba(0, 0, 0, 0.1); }
   .gm-gui__module__switch-wrapper input[type='checkbox']:active::before {
+    -webkit-transition: all 0.1s ease 0.05s;
+    -o-transition: all 0.1s ease 0.05s;
     transition: all 0.1s ease 0.05s; }
   .gm-gui__module__switch-wrapper input[type='checkbox'].touch:hover::before {
+    -webkit-transition: all 0s ease 0s;
+    -o-transition: all 0s ease 0s;
     transition: all 0s ease 0s; }
   .gm-gui__module__switch-wrapper input[type='checkbox']:active::before, .gm-gui__module__switch-wrapper input[type='checkbox'].touch:hover::before {
     width: 3.5em; }
@@ -3991,6 +4100,8 @@ GROOVY MENU SELECT
   left: 0;
   padding: 8px 30px 8px 15px;
   cursor: pointer;
+  -webkit-transition: all 0.2s ease-in;
+  -o-transition: all 0.2s ease-in;
   transition: all 0.2s ease-in;
   background-color: #fff; }
   .select-styled::after {
@@ -4028,6 +4139,8 @@ GROOVY MENU SELECT
     margin: 0;
     padding: 12px 15px;
     cursor: pointer;
+    -webkit-transition: all 0.15s ease-in;
+    -o-transition: all 0.15s ease-in;
     transition: all 0.15s ease-in;
     border-top: 1px solid #e6e6e6; }
     .select-options li:hover {
@@ -4066,6 +4179,7 @@ HEADER TYPES
 
 /* HEADER TYPES options */
 .gm-gui__header-types__options {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
@@ -4076,14 +4190,18 @@ HEADER TYPES
   margin-left: -2px;
   margin-right: -2px;
   background-color: #d4d4d4;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 .gm-gui__header-types__options__align > span {
   padding: 6px 9px;
   cursor: pointer;
+  -webkit-transition: all linear 0.3s;
+  -o-transition: all linear 0.3s;
   transition: all linear 0.3s;
   border-radius: 3px;
   font-size: 15px;
@@ -4099,10 +4217,12 @@ HEADER TYPES
 
 .gm-gui__header-types__options__toolbar-toggle {
   padding: 7px 15px;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   background-color: #d4d4d4; }
 
 .gm-gui__header-types__options__toolbar-toggle .gm-gui__module__switch-wrapper {
@@ -4115,11 +4235,13 @@ HEADER TYPES
 
 /* HEADER TYPES list */
 .gm-gui__header-types__options__list {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   margin-right: auto;
-  -ms-flex-align: center;
-      align-items: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 .gm-gui__header-types__options__list .gm-gui__header-types__title {
   margin-right: 15px; }
@@ -4128,6 +4250,8 @@ HEADER TYPES
   display: inline-block;
   padding: 5px 11px;
   cursor: pointer;
+  -webkit-transition: all linear 0.3s;
+  -o-transition: all linear 0.3s;
   transition: all linear 0.3s;
   border: 1px solid #ccc;
   border-radius: 3px;
@@ -4150,7 +4274,8 @@ HEADER TYPES
 .gm-gui__header-types__preview-wrapper {
   position: relative;
   overflow: hidden;
-  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
   height: 250px;
   border: 5px solid #d4d4d4; }
 
@@ -4230,6 +4355,7 @@ HEADER TYPES
 Hover styles
 ***************************************/
 .gm-gui__module__hover-style-wrapper {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
@@ -4238,14 +4364,19 @@ Hover styles
 .gm-gui__module__hover-style__item {
   cursor: pointer;
   margin: 10px;
+  -webkit-transition: all ease 0.2s;
+  -o-transition: all ease 0.2s;
   transition: all ease 0.2s; }
   .gm-gui__module__hover-style__item:hover {
-    box-shadow: 0 0 0 2px #448aff; }
+    -webkit-box-shadow: 0 0 0 2px #448aff;
+            box-shadow: 0 0 0 2px #448aff; }
 
 .gm-gui__module__hover-style__item.active {
-  box-shadow: 0 0 0 2px #448aff; }
+  -webkit-box-shadow: 0 0 0 2px #448aff;
+          box-shadow: 0 0 0 2px #448aff; }
 
 .gm-gui__module__hover-style__item img {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   max-width: 100%;
@@ -4259,16 +4390,19 @@ Hover styles
 
 .gm-media-preview {
   position: relative;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   overflow: hidden;
   height: 100px;
   margin-bottom: 15px;
   background: url(../images/pattern.png) left center repeat;
-  -ms-flex-align: center;
-      align-items: center;
-  -ms-flex-pack: center;
-      justify-content: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center; }
   .gm-media-preview:hover {
     -webkit-animation: slide 5s linear infinite;
             animation: slide 5s linear infinite; }
@@ -4281,6 +4415,8 @@ Hover styles
     width: 100%;
     height: 100%;
     content: '';
+    -webkit-transition: linear 0.3s;
+    -o-transition: linear 0.3s;
     transition: linear 0.3s; }
 
 @-webkit-keyframes slide {
@@ -4328,6 +4464,7 @@ RESPONSIVE
     margin-left: 0; } }
 
 .gm-gui-module-wrapper {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   padding-top: 15px;
@@ -4336,7 +4473,8 @@ RESPONSIVE
   -ms-flex-wrap: wrap;
       flex-wrap: wrap; }
   .gm-gui-module-wrapper .gm-gui__module {
-    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
     padding: 10px 15px 10px 0; }
 
 .gm-gui__module__alpha {
@@ -4357,8 +4495,13 @@ RESPONSIVE
 .gm-gui__logotype {
   display: inline-block;
   height: 155px;
+  -webkit-transition: -webkit-box-shadow ease 0.2s;
+  transition: -webkit-box-shadow ease 0.2s;
+  -o-transition: box-shadow ease 0.2s;
   transition: box-shadow ease 0.2s;
-  box-shadow: 0 0 0 0 #448aff; }
+  transition: box-shadow ease 0.2s, -webkit-box-shadow ease 0.2s;
+  -webkit-box-shadow: 0 0 0 0 #448aff;
+          box-shadow: 0 0 0 0 #448aff; }
   .gm-gui__logotype input[type="radio"] {
     display: none; }
 
@@ -4366,7 +4509,8 @@ RESPONSIVE
   margin-left: 10px; }
 
 .gm-gui__logotype--selected {
-  box-shadow: 0 0 0 2px #448aff; }
+  -webkit-box-shadow: 0 0 0 2px #448aff;
+          box-shadow: 0 0 0 2px #448aff; }
 
 .gm-gui__module__colorpicker .wp-picker-holder {
   position: absolute;
@@ -4386,22 +4530,31 @@ SNACKBAR
   padding: 18px 24px;
   min-height: 16px;
   max-height: 60px;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-pack: center;
-      justify-content: center;
-  -ms-flex-align: center;
-      align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   font-size: 16px;
   line-height: 22px;
   color: #fff;
   background-color: rgba(26, 26, 27, 0.92);
   opacity: 0;
+  -webkit-transition-property: opacity, -webkit-transform;
   transition-property: opacity, -webkit-transform;
+  -o-transition-property: opacity, transform;
   transition-property: opacity, transform;
   transition-property: opacity, transform, -webkit-transform;
-  transition-duration: 0.3s;
-  transition-timing-function: ease;
+  -webkit-transition-duration: 0.3s;
+       -o-transition-duration: 0.3s;
+          transition-duration: 0.3s;
+  -webkit-transition-timing-function: ease;
+       -o-transition-timing-function: ease;
+          transition-timing-function: ease;
   -webkit-transform: translateY(60px);
           transform: translateY(60px); }
   .gm-snackbar--visible {
@@ -4447,7 +4600,8 @@ SAVE SPINNER
   border: 3px solid #ff4;
   border-right-color: transparent;
   border-radius: 14px;
-  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
   display: inline-block;
   position: relative;
   overflow: hidden;
@@ -4480,6 +4634,8 @@ GROOVY DASHBOARD GENERAL SETTINGS
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  -webkit-transition: background-color linear 0.3s;
+  -o-transition: background-color linear 0.3s;
   transition: background-color linear 0.3s;
   text-align: center;
   vertical-align: middle;
@@ -4502,18 +4658,22 @@ GROOVY DASHBOARD HEADER
 .gm-dashboard-container {
   margin: 20px; }
   .gm-dashboard-container * {
-    box-sizing: border-box; }
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box; }
 
 .gm-dashboard-header {
   position: relative;
   overflow: hidden;
   height: 90px;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
-  -ms-flex-pack: justify;
-      justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
   background: #2b2d30 url(../images/groovy_bg.jpg) right no-repeat; }
 
 .gm-dashboard-header__logo {
@@ -4522,10 +4682,12 @@ GROOVY DASHBOARD HEADER
   width: 100%;
   height: 100%;
   padding-left: 45px;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   background-color: #448aff; }
   .gm-dashboard-header__logo img {
     height: 53px; }
@@ -4533,10 +4695,12 @@ GROOVY DASHBOARD HEADER
 .gm-dashboard-header__btn-group {
   position: relative;
   padding-right: 52px;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 .gm-dashboard__global-settings-btn {
   height: 52px;
@@ -4548,10 +4712,14 @@ GROOVY DASHBOARD HEADER
   border-radius: 3px;
   background-color: #448aff;
   outline: none;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-transition: background-color 0.2s ease;
+  -o-transition: background-color 0.2s ease;
   transition: background-color 0.2s ease; }
   .gm-dashboard__global-settings-btn:hover {
     background-color: #3293ff; }
@@ -4561,10 +4729,13 @@ GROOVY DASHBOARD HEADER
     font-size: 32px; }
   .gm-dashboard__global-settings-btn .global-settings-btn__txt-group {
     text-align: left;
+    display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    -ms-flex-direction: column;
-        flex-direction: column;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
     font-family: 'Roboto', sans-serif;
     font-weight: 400;
     line-height: 17px; }
@@ -4584,12 +4755,16 @@ GROOVY DASHBOARD HEADER
   border-radius: 3px;
   background-color: #efefef;
   margin-left: 17px;
+  -webkit-transition: background-color ease 0.2s;
+  -o-transition: background-color ease 0.2s;
   transition: background-color ease 0.2s;
   text-decoration: none;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   color: #686868 !important;
   font-family: 'Roboto', sans-serif;
   font-size: 14px;
@@ -4609,13 +4784,16 @@ GROOVY DASHBOARD BODY
   position: relative;
   padding: 20px 20px 43px 20px;
   background-color: #f7f7f7;
-  box-shadow: 0 0 21px rgba(1, 2, 2, 0.12);
+  -webkit-box-shadow: 0 0 21px rgba(1, 2, 2, 0.12);
+          box-shadow: 0 0 21px rgba(1, 2, 2, 0.12);
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
       flex-wrap: wrap; }
 
 .gm-dashboard-body_inner {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   margin-right: -15px;
@@ -4625,8 +4803,9 @@ GROOVY DASHBOARD BODY
 
 .gm-dashboard-body_inner,
 .gm-dashboard-body__title {
-  -ms-flex: 1 100%;
-      flex: 1 100%; }
+  -webkit-box-flex: 1;
+      -ms-flex: 1 100%;
+          flex: 1 100%; }
 
 .gm-dashboard-body__title__alpha {
   margin-top: 20px;
@@ -4672,12 +4851,15 @@ GROOVY DASHBOARD PRESET
   color: #f9b000; }
 
 .preset-inner {
+  -webkit-transition: 0.2s;
+  -o-transition: 0.2s;
   transition: 0.2s;
   -webkit-transform: translate3d(0, 0, 0);
           transform: translate3d(0, 0, 0);
   border: 1px solid #e0e0e0;
   background-color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+  -webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
   -webkit-backface-visibility: hidden;
   cursor: pointer; }
 
@@ -4697,35 +4879,41 @@ GROOVY DASHBOARD PRESET
   content: url(../images/current.png); }
 
 .grooni-metabox-row .preset * {
-  box-sizing: border-box; }
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box; }
 
 .preset-inner.active {
   position: relative;
   z-index: 999;
   -webkit-transform: translateY(-4px);
           transform: translateY(-4px);
-  box-shadow: 0 10px 7.2px 2.8px rgba(0, 0, 0, 0.24); }
+  -webkit-box-shadow: 0 10px 7.2px 2.8px rgba(0, 0, 0, 0.24);
+          box-shadow: 0 10px 7.2px 2.8px rgba(0, 0, 0, 0.24); }
 
 .preset .preset-inner:not(.active):hover,
 .preset .preset-inner:not(.active):hover {
   -webkit-transform: translateY(-4px);
           transform: translateY(-4px);
-  box-shadow: 0 13px 10px rgba(0, 0, 0, 0.24); }
+  -webkit-box-shadow: 0 13px 10px rgba(0, 0, 0, 0.24);
+          box-shadow: 0 13px 10px rgba(0, 0, 0, 0.24); }
 
 .preset-inner {
   cursor: pointer; }
 
 .preset-placeholder {
   position: relative;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   width: 100%;
   min-height: 160px;
   text-decoration: none;
-  -ms-flex-align: center;
-      align-items: center;
-  -ms-flex-pack: center;
-      justify-content: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center; }
 
 .preset-placeholder img {
   max-width: 85% !important;
@@ -4735,7 +4923,8 @@ GROOVY DASHBOARD PRESET
 
 .crane-groovy-menu-select-wrapper .preset-title {
   width: 100% !important;
-  box-sizing: border-box; }
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box; }
 
 .crane-groovy-menu-select-wrapper .preset-opts__dropdown {
   width: 35px !important; }
@@ -4820,6 +5009,7 @@ GROOVY DASHBOARD PRESET
 
 .preset-info {
   position: relative;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex; }
 
@@ -4829,14 +5019,18 @@ GROOVY DASHBOARD PRESET
   height: 35px;
   padding: 5px 15px;
   background-color: rgba(2, 2, 2, 0.12);
-  -ms-flex: 1;
-      flex: 1; }
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1; }
 
 .preset-placeholder-inner {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-direction: column;
-      flex-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
   text-align: center;
   font-family: 'Roboto', sans-serif;
   color: #686868; }
@@ -4867,7 +5061,8 @@ GROOVY DASHBOARD PRESET
   text-align: left;
   white-space: nowrap;
   text-transform: uppercase;
-  text-overflow: ellipsis;
+  -o-text-overflow: ellipsis;
+     text-overflow: ellipsis;
   color: #686868;
   border: none;
   background: transparent !important;
@@ -4876,12 +5071,15 @@ GROOVY DASHBOARD PRESET
   line-height: 24px; }
 
 .preset-options {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center;
-  -ms-flex-pack: center;
-      justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
   z-index: 999;
   text-align: center; }
   .preset-options > .fa {
@@ -4890,6 +5088,8 @@ GROOVY DASHBOARD PRESET
     width: 35px;
     height: 35px;
     cursor: pointer;
+    -webkit-transition: background-color ease 0.2s;
+    -o-transition: background-color ease 0.2s;
     transition: background-color ease 0.2s;
     text-align: center;
     color: #fff;
@@ -4905,9 +5105,12 @@ GROOVY DASHBOARD PRESET
   right: 0;
   width: 164px;
   margin: 0;
+  -webkit-transition: opacity 0.2s ease, visivility 0.2s ease;
+  -o-transition: opacity 0.2s ease, visivility 0.2s ease;
   transition: opacity 0.2s ease, visivility 0.2s ease;
   background-color: #3b3b3b;
-  box-shadow: 0 13px 8px rgba(0, 0, 0, 0.24); }
+  -webkit-box-shadow: 0 13px 8px rgba(0, 0, 0, 0.24);
+          box-shadow: 0 13px 8px rgba(0, 0, 0, 0.24); }
 
 .preset-inner:not(.active) .preset-opts__nav {
   visibility: hidden;
@@ -4918,6 +5121,8 @@ GROOVY DASHBOARD PRESET
   margin: 0;
   padding-right: 15px;
   cursor: pointer;
+  -webkit-transition: background-color 0.2s ease;
+  -o-transition: background-color 0.2s ease;
   transition: background-color 0.2s ease;
   text-align: left;
   color: #fff;
@@ -4956,6 +5161,7 @@ GENERAL SETTINGS MODAL
 .groovy-tabs {
   text-align: center;
   background-color: #242930;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   overflow-x: auto; }
@@ -4964,6 +5170,8 @@ GENERAL SETTINGS MODAL
   position: relative;
   display: inline-block;
   padding: 0 20px;
+  -webkit-transition: color linear 0.2s, background-color linear 0.2s;
+  -o-transition: color linear 0.2s, background-color linear 0.2s;
   transition: color linear 0.2s, background-color linear 0.2s;
   text-decoration: none;
   text-transform: uppercase;
@@ -4991,6 +5199,8 @@ GENERAL SETTINGS MODAL
   display: inline-block;
   float: left;
   padding: 10px 24px;
+  -webkit-transition: border-color ease-in-out 0.15s, color ease-in-out 0.15s;
+  -o-transition: border-color ease-in-out 0.15s, color ease-in-out 0.15s;
   transition: border-color ease-in-out 0.15s, color ease-in-out 0.15s;
   vertical-align: middle;
   color: #686868;
@@ -4998,7 +5208,8 @@ GENERAL SETTINGS MODAL
   border-radius: 2px;
   outline: 0;
   background-color: #fff;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+  -webkit-box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+          box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
   font-size: 16px; }
 
 .gm-gui__module .gm-icon-preview {
@@ -5020,6 +5231,8 @@ GENERAL SETTINGS MODAL
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  -webkit-transition: background-color linear 0.3s;
+  -o-transition: background-color linear 0.3s;
   transition: background-color linear 0.3s;
   text-align: center;
   vertical-align: middle;
@@ -5045,6 +5258,8 @@ GENERAL SETTINGS MODAL
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  -webkit-transition: background-color linear 0.3s;
+  -o-transition: background-color linear 0.3s;
   transition: background-color linear 0.3s;
   text-align: center;
   vertical-align: middle;
@@ -5086,6 +5301,8 @@ GENERAL SETTINGS MODAL
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  -webkit-transition: background-color linear 0.3s;
+  -o-transition: background-color linear 0.3s;
   transition: background-color linear 0.3s;
   text-align: center;
   vertical-align: middle;
@@ -5119,7 +5336,8 @@ GENERAL SETTINGS MODAL
   height: 41px;
   margin: 0;
   text-align: center;
-  box-shadow: 0 0 0 1px silver;
+  -webkit-box-shadow: 0 0 0 1px silver;
+          box-shadow: 0 0 0 1px silver;
   font-size: 18px;
   line-height: 41px; }
 
@@ -5134,6 +5352,8 @@ GENERAL SETTINGS MODAL
   display: block;
   visibility: visible;
   padding: 10px 20px;
+  -webkit-transition: opacity linear 0.3s, visibility linear 0.3s;
+  -o-transition: opacity linear 0.3s, visibility linear 0.3s;
   transition: opacity linear 0.3s, visibility linear 0.3s;
   opacity: 1; }
 
@@ -5153,17 +5373,22 @@ GENERAL SETTINGS MODAL
 
 .preview-size-change {
   position: relative;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   background-color: #242930;
-  -ms-flex-align: center;
-      align-items: center;
-  -ms-flex-pack: justify;
-      justify-content: space-between; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between; }
 
 .preview-size-change a {
   position: relative;
   padding: 0 20px;
+  -webkit-transition: color linear 0.2s, background-color linear 0.2s;
+  -o-transition: color linear 0.2s, background-color linear 0.2s;
   transition: color linear 0.2s, background-color linear 0.2s;
   text-decoration: none;
   color: #676a6f;
@@ -5205,10 +5430,13 @@ GENERAL SETTINGS MODAL
 
 #preview-modal .modal-info,
 .preview-modal-wrapper .modal-info {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-direction: column;
-      flex-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
   margin-left: 15px; }
   #preview-modal .modal-info .modal-title,
   .preview-modal-wrapper .modal-info .modal-title {
@@ -5227,6 +5455,7 @@ GENERAL SETTINGS MODAL
 .preview-size-change__tabs,
 .preview-color-change__tabs,
 .preview-sticky-change__tabs {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex; }
 
@@ -5237,10 +5466,12 @@ GENERAL SETTINGS MODAL
   margin-left: 10px; }
 
 .gm-gui__module__number-wrapper {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 #toplevel_page_groovy_menu_settings .dashicons-admin-generic::before, #toplevel_page_groovy_menu_welcome .dashicons-admin-generic::before {
   content: '';
@@ -5250,14 +5481,18 @@ GENERAL SETTINGS MODAL
 
 .preview-size-change__tabs a {
   height: 60px;
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 .preview-size-change__tabs a svg {
   fill: #6d7279;
   fill-opacity: 0.4;
+  -webkit-transition: fill linear 0.2s, fill-opacity linear 0.2s;
+  -o-transition: fill linear 0.2s, fill-opacity linear 0.2s;
   transition: fill linear 0.2s, fill-opacity linear 0.2s; }
 
 .preview-size-change__tabs a.active svg {
@@ -5265,10 +5500,12 @@ GENERAL SETTINGS MODAL
   fill-opacity: 1; }
 
 .preview-color-change__tabs a {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-align: center;
-      align-items: center; }
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 .preview-color-placeholder {
   width: 21px;
@@ -5346,9 +5583,12 @@ INTEGRATION DASHBOARD
   margin: 0;
   cursor: pointer;
   text-align: center;
-  box-shadow: 0 0 0 1px silver;
+  -webkit-box-shadow: 0 0 0 1px silver;
+          box-shadow: 0 0 0 1px silver;
   font-size: 18px;
   line-height: 41px;
+  -webkit-transition: background-color ease 0.2s;
+  -o-transition: background-color ease 0.2s;
   transition: background-color ease 0.2s; }
   #gm-icon-settings-modal .groovy-icon:hover {
     background-color: rgba(0, 0, 0, 0.1); }
@@ -5419,16 +5659,20 @@ INTEGRATION DASHBOARD
   font-size: 200%; }
 
 .gm-debug-section {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  -ms-flex-direction: column;
-      flex-direction: column;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
   border: 1px solid #ddd;
   margin-top: 8px;
   padding: 10px 16px;
   background: #fff; }
 
 .gm-debug-section-list {
+  display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   -ms-flex-wrap: wrap;
@@ -5436,10 +5680,12 @@ INTEGRATION DASHBOARD
   .gm-debug-section-list .gm-elem-index,
   .gm-debug-section-list .gm-elem-value {
     width: 50%;
+    display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
-    -ms-flex-align: center;
-        align-items: center; }
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center; }
 
 .gm-elem-value > * {
   margin: 0 5px; }
@@ -5447,7 +5693,8 @@ INTEGRATION DASHBOARD
 .gm-debug-section-list-item {
   padding: 5px 0;
   border-bottom: 1px dotted #aaa;
-  box-sizing: border-box; }
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box; }
 
 .gm-debug-log-block-wrapper {
   display: block;
