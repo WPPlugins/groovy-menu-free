@@ -4161,7 +4161,9 @@ GROOVY MENU SELECT
 CODEMIRROR styles
 ***************************************/
 .gm-form .CodeMirror {
-  border: 1px solid #dbdbdb; }
+  border: 1px solid #dbdbdb;
+  min-height: 600px;
+  height: 600px; }
 
 /***************************************
 HEADER TYPES
