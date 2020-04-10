@@ -5042,7 +5042,10 @@ GROOVY DASHBOARD PRESET
   font-weight: 700;
   line-height: 23px;
   text-transform: uppercase;
-  letter-spacing: 1.2px; }
+  letter-spacing: 1.2px;
+  -o-text-overflow: ellipsis;
+     text-overflow: ellipsis;
+  white-space: nowrap; }
 
 .preset-title__alpha-sub {
   color: #686868;
