@@ -2558,10 +2558,10 @@
   height: 100%; }
 
 .mb-4 {
-  margin-bottom: 25px; }
+  margin-bottom: 50px; }
 
 .mt-5 {
-  margin-top: 50px; }
+  margin-top: 25px; }
 
 .mx-4 {
   margin-left: 25px;
@@ -2670,17 +2670,17 @@
 
 body:not(.admin-bar) .gm-navigation-drawer {
   top: 0;
-  height: 100vh; }
+  height: 100%; }
 
 @media (max-width: 782px) {
   .admin-bar .gm-navigation-drawer {
     top: 46px;
-    height: calc(100vh - 46px); } }
+    height: calc(100% - 46px); } }
 
 @media (min-width: 783px) {
   .admin-bar .gm-navigation-drawer {
     top: 32px;
-    height: calc(100vh - 32px); } }
+    height: calc(100% - 32px); } }
 
 .gm-nav-content-wrapper {
   -webkit-transition: -webkit-transform cubic-bezier(0.7, 0, 0.3, 1) 0.4s;
