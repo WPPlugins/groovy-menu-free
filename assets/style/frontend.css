@@ -2735,6 +2735,21 @@ body {
   padding-left: 0;
   list-style: none; }
 
+.gm-navbar ul.gm-navbar-nav,
+.gm-navbar ul.gm-navbar-nav > li,
+.gm-navbar ul.gm-dropdown-menu,
+.gm-navbar .gm-dropdown-menu-wrapper > ul,
+.gm-navbar .gm-dropdown-menu-wrapper > ul > li,
+.gm-navigation-drawer ul.gm-navbar-nav,
+.gm-navigation-drawer ul.gm-navbar-nav > li,
+.gm-navigation-drawer ul.gm-dropdown-menu,
+.gm-navigation-drawer ul.gm-dropdown-menu > li,
+.gm-navbar .gm-toolbar-socials-list,
+.gm-navbar .gm-toolbar-socials-list > li {
+  list-style: none;
+  padding: 0 0 0 0;
+  line-height: initial; }
+
 .gm-wrapper {
   z-index: 999; }
 
@@ -2744,6 +2759,9 @@ body {
 
 .gm-menu-btn__inner {
   line-height: 1; }
+
+.gm-dropdown:not(.gm-open) .gm-dropdown-menu-wrapper {
+  overflow: hidden; }
 
 @font-face {
   font-family: 'crane-font';
@@ -2815,7 +2833,7 @@ GROOVY TOOLBAR
   margin-left: -12px !important;
   margin-right: -12px !important; }
 
-.gm-navbar .gm-toolbar-socials-list__item {
+.gm-navbar .gm-toolbar-socials-list .gm-toolbar-socials-list__item {
   margin-bottom: 0;
   padding-left: 12px;
   padding-right: 12px; }
@@ -2981,6 +2999,7 @@ GROOVY SEARCH
 .gm-search:not(.fullscreen) .gm-search__input {
   height: 35px;
   padding: 0 14px;
+  margin: 0;
   border: 1px solid rgba(0, 1, 0, 0.1);
   border-radius: 4px;
   background-color: #fff;
@@ -3482,10 +3501,11 @@ NAVBAR GENERAL STYLES
     cursor: pointer; }
   .gm-main-menu-wrapper .gm-anchor {
     cursor: pointer; }
-  .gm-main-menu-wrapper .gm-menu-item__txt-wrapper {
-    -webkit-transition: all 0.2s;
-    -o-transition: all 0.2s;
-    transition: all 0.2s; }
+  .gm-main-menu-wrapper .gm-menu-item__txt-wrapper,
+  .gm-main-menu-wrapper .gm-menu-item__icon {
+    -webkit-transition: all 0.15s;
+    -o-transition: all 0.15s;
+    transition: all 0.15s; }
   .gm-main-menu-wrapper .gm-navbar-nav > li,
   .gm-main-menu-wrapper .gm-search,
   .gm-main-menu-wrapper .gm-minicart,
@@ -3603,3 +3623,11 @@ NAVBAR GENERAL STYLES
   left: 2px; }
 
 /* rtl:end:ignore */
+.et-db #et-boc .et-l .et-fb-modules-list ul > li.grooni_groovymenu::before,
+.et-db #et-boc .et-l .et-fb-modules-list ul > li.grooni_groovymenu_fullwidth::before {
+  content: '';
+  display: block;
+  height: 16px;
+  background-image: url("../images/gm-logo.svg");
+  background-repeat: no-repeat;
+  background-position: 50% 50%; }

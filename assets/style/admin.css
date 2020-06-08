@@ -3279,6 +3279,11 @@
 .tingle-modal--visible {
   z-index: 100000; }
 
+.tingle-modal.gm-modal--icons,
+.tingle-modal.gm-modal-overflow {
+  -webkit-backdrop-filter: blur(1px);
+          backdrop-filter: blur(1px); }
+
 .tingle-modal-box__content {
   padding: 0;
   height: inherit; }
@@ -3348,7 +3353,8 @@
   overflow: hidden; }
 
 .gm-modal--lg .tingle-modal-box {
-  max-width: 900px; }
+  max-width: 960px;
+  width: 90%; }
 
 .gm-modal--preview .tingle-modal__close {
   top: 0;
@@ -3361,7 +3367,7 @@
   display: none; }
 
 .gm-modal--icons {
-  z-index: 100001; }
+  z-index: 999999999; }
   .gm-modal--icons .tingle-modal-box {
     max-width: 915px;
     margin-top: 25px;
@@ -5580,13 +5586,59 @@ INTEGRATION DASHBOARD
   color: #f00;
   font-weight: bold; }
 
-.gm-dashboard__integration .gm-dashboard-body-section {
-  border-bottom: dashed 1px #bbb;
-  padding-bottom: 12px; }
-  .gm-dashboard__integration .gm-dashboard-body-section label {
-    margin-right: 5px; }
-  .gm-dashboard__integration .gm-dashboard-body-section .gm-integration-button {
-    margin-top: 15px; }
+.gm-dashboard__integration {
+  font-size: 16px; }
+  .gm-dashboard__integration h2 {
+    font-size: 1.8em; }
+  .gm-dashboard__integration h3 {
+    font-size: 1.4em; }
+  .gm-dashboard__integration pre {
+    border: 1px solid rgba(100, 100, 100, 0.2);
+    font-size: 0.8em; }
+  .gm-dashboard__integration .gm-dashboard-body-section {
+    border-bottom: dashed 1px #bbb;
+    padding-bottom: 12px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex; }
+    .gm-dashboard__integration .gm-dashboard-body-section .gm-dashboard-body-block--left {
+      margin: auto 36px auto 18px; }
+    .gm-dashboard__integration .gm-dashboard-body-section label {
+      font-size: 1.2em;
+      margin-right: 5px; }
+    .gm-dashboard__integration .gm-dashboard-body-section .gm-integration-button {
+      margin-top: 15px; }
+  .gm-dashboard__integration .gm-dashboard-body-section--child,
+  .gm-dashboard__integration .gm-dashboard-body-section--divi {
+    background-color: #f7efd8;
+    border-radius: 6px;
+    border: 1px solid #ded3ab; }
+    .gm-dashboard__integration .gm-dashboard-body-section--child .gm-dashboard-body-block--left,
+    .gm-dashboard__integration .gm-dashboard-body-section--divi .gm-dashboard-body-block--left {
+      margin-top: 24px; }
+  .gm-dashboard__integration .gm-dashboard-body-block--slider {
+    background: #fff;
+    margin-top: 32px;
+    border: 1px solid #ded3ab;
+    border-radius: 3px; }
+    .gm-dashboard__integration .gm-dashboard-body-block--slider .gm-dashboard-body-block--slider_title {
+      background: #fffbee;
+      border-bottom: 1px solid #ded3ab;
+      padding: 2px 18px; }
+    .gm-dashboard__integration .gm-dashboard-body-block--slider .gm-dashboard-body-block--slider_content {
+      padding: 2px 18px; }
+  .gm-dashboard__integration .gm-gui-picture {
+    max-width: 120px;
+    max-height: 120px; }
+  .gm-dashboard__integration .gm-gui-picture__play-video,
+  .gm-dashboard__integration .gm-gui-picture__need-help {
+    margin: 0 0.5em -0.2em 0.7em;
+    height: 1em; }
+  .gm-dashboard__integration .gm-dashboard-body-subsection {
+    margin: 4em 0; }
+    .gm-dashboard__integration .gm-dashboard-body-subsection p {
+      text-align: center;
+      line-height: 1em; }
 
 .menu-item-settings {
   overflow: hidden; }
@@ -5730,3 +5782,246 @@ INTEGRATION DASHBOARD
 
 .gm-debug-log-item .num {
   padding: 0 20px 0 0; }
+
+/* --- modal nav-menu settings START --- */
+.nav-menus-php.gm_walker_page_no_scroll {
+  overflow: hidden; }
+
+.nav-menus-php .gm-menu-options-container {
+  float: left;
+  width: 100%;
+  margin: 10px 0; }
+
+.nav-menus-php .gm-walker-modal-overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 12, 0.75);
+  top: 0;
+  left: 0;
+  -webkit-backdrop-filter: blur(1px);
+          backdrop-filter: blur(1px);
+  z-index: 99999; }
+
+.nav-menus-php .gm-walker-modal-settings-container,
+.nav-menus-php .gm-walker-second-wrapper {
+  position: fixed;
+  width: 84%;
+  max-width: 980px;
+  top: 5%;
+  left: 8%;
+  right: 8%;
+  bottom: 5%;
+  margin: auto;
+  background: #fff;
+  border-radius: 4px;
+  padding: 1em;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  overflow: auto;
+  z-index: 100001; }
+
+.nav-menus-php .gm-walker-modal-top-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100010; }
+  .nav-menus-php .gm-walker-modal-top-container h2 {
+    padding: 1.1em 2.5%;
+    border-bottom: 1px solid #bfbfbf !important;
+    margin: 0;
+    font-size: 23px;
+    background: rgba(206, 206, 206, 0.6);
+    line-height: inherit;
+    text-align: left;
+    font-weight: 600; }
+  .nav-menus-php .gm-walker-modal-top-container .gm-walker-modal-close {
+    height: 69px;
+    width: 69px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    text-align: center;
+    padding: 1.1em 0;
+    -webkit-box-sizing: border-box;
+            box-sizing: border-box;
+    font-size: 23px;
+    color: #000;
+    background: #ccc;
+    -webkit-transition: all 0.32s ease;
+    -o-transition: all 0.32s ease;
+    transition: all 0.32s ease;
+    border-left: 1px solid #bfbfbf; }
+  .nav-menus-php .gm-walker-modal-top-container .gm-walker-modal-close:hover {
+    color: #711202;
+    background-color: rgba(255, 52, 52, 0.2); }
+
+.nav-menus-php .gm-walker-modal-bottom-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid #bfbfbf;
+  padding: 1em;
+  background: rgba(206, 206, 206, 0.6);
+  z-index: 100005;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  text-align: right; }
+
+.nav-menus-php .gm-walker-modal-main-container {
+  overflow: auto;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  bottom: 2em;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  padding: 1.5em 0 0;
+  background-color: #fff;
+  margin-top: 6em;
+  margin-bottom: 3em; }
+  .nav-menus-php .gm-walker-modal-main-container .gm-walker-modal-item-title {
+    margin: 1em 3% !important;
+    border-bottom: 1px dotted #bfbfbf;
+    font-size: 1.5em; }
+  .nav-menus-php .gm-walker-modal-main-container .gm-option-details {
+    width: 35%;
+    float: left;
+    display: inline-block; }
+    .nav-menus-php .gm-walker-modal-main-container .gm-option-details h3 {
+      color: #151515;
+      margin-bottom: 0.3em;
+      font-size: 1.1em;
+      font-weight: bold; }
+    .nav-menus-php .gm-walker-modal-main-container .gm-option-details .description {
+      color: #858585;
+      margin-bottom: 1em;
+      font-size: 1em;
+      font-style: italic; }
+  .nav-menus-php .gm-walker-modal-main-container .gm-option-field {
+    width: 60%;
+    float: left;
+    display: inline-block;
+    padding: 0.7em 0 0;
+    margin-left: 5%; }
+  .nav-menus-php .gm-walker-modal-main-container .gm-option-image-preview {
+    max-width: 100%;
+    max-height: 256px;
+    margin: 0 0 12px 0;
+    overflow: hidden; }
+    .nav-menus-php .gm-walker-modal-main-container .gm-option-image-preview img {
+      max-width: 100%;
+      max-height: 256px; }
+  .nav-menus-php .gm-walker-modal-main-container .wp-picker-container.wp-picker-active {
+    min-width: 300px; }
+  .nav-menus-php .gm-walker-modal-main-container .wp-picker-container .wp-picker-holder {
+    width: 100%; }
+  .nav-menus-php .gm-walker-modal-main-container .wp-picker-container .iris-picker {
+    overflow: hidden; }
+  .nav-menus-php .gm-walker-modal-main-container .wp-picker-container .iris-palette-container .iris-palette {
+    max-width: 20px !important;
+    max-height: 20px !important;
+    display: none; }
+  .nav-menus-php .gm-walker-modal-main-container .wp-picker-container .iris-palette-container .iris-palette:nth-child(-n+8) {
+    display: block; }
+  .nav-menus-php .gm-walker-modal-main-container .gm-option-field .gm-option-field-select {
+    font-size: 1.3em !important;
+    font-weight: bold; }
+
+.nav-menus-php .gm-walker-modal-save,
+.nav-menus-php .gm-walker-modal-close:not(.dashicons) {
+  font-size: 16px;
+  padding: 6px 30px;
+  margin: 0 10px;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-transition: all 0.2s ease;
+  -o-transition: all 0.2s ease;
+  transition: all 0.2s ease;
+  color: #fff;
+  background: #458aff;
+  -webkit-box-shadow: 0 2px 0 #3060b2;
+          box-shadow: 0 2px 0 #3060b2; }
+
+.nav-menus-php .gm-walker-modal-save:hover,
+.nav-menus-php .gm-walker-modal-close:hover {
+  color: #fff;
+  background: #2b79ff;
+  -webkit-box-shadow: 0 1px 0 #0e54cc;
+          box-shadow: 0 1px 0 #0e54cc; }
+
+.nav-menus-php .gm-walker-modal-save::before {
+  color: #b31b56;
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-top: 8px;
+  width: 22px;
+  height: 22px;
+  border: 2px solid;
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0;
+  -webkit-transition: opacity 1s;
+  -o-transition: opacity 1s;
+  transition: opacity 1s;
+  -webkit-animation: 0.5s linear infinite gm-rotate-amination;
+  animation: 0.5s linear infinite gm-rotate-amination; }
+
+.nav-menus-php .gm-walker-modal-save.gm-button-loading {
+  background: #0330b0;
+  pointer-events: none;
+  cursor: not-allowed; }
+
+.nav-menus-php .gm-walker-modal-save.gm-button-loading::before {
+  -webkit-transition-delay: 0.2s;
+       -o-transition-delay: 0.2s;
+          transition-delay: 0.2s;
+  -webkit-transition-duration: 1s;
+       -o-transition-duration: 1s;
+          transition-duration: 1s;
+  opacity: 1; }
+
+@-webkit-keyframes gm-rotate-amination {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg); }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg); } }
+
+@keyframes gm-rotate-amination {
+  0% {
+    -webkit-transform: rotate(0deg);
+            transform: rotate(0deg); }
+  100% {
+    -webkit-transform: rotate(360deg);
+            transform: rotate(360deg); } }
+
+.nav-menus-php .gm-walker-option {
+  border-bottom: 1px dotted #bfbfbf;
+  float: left;
+  width: 94%;
+  padding: 1em 3%;
+  margin: 0; }
+
+/* --- modal nav-menu settings END --- */
+.gm-badge-image-preview img {
+  max-width: 300px;
+  max-height: 150px; }
+
+.gm-badge-image-preview {
+  display: block;
+  margin-top: 10px; }
+
+.gm-badge-field {
+  display: none; }
