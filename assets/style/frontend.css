@@ -2970,8 +2970,7 @@ GROOVY SEARCH
     transition: -webkit-transform linear 0.2s;
     -o-transition: transform linear 0.2s;
     transition: transform linear 0.2s;
-    transition: transform linear 0.2s, -webkit-transform linear 0.2s;
-    background: url(../images/close.svg) center no-repeat; }
+    transition: transform linear 0.2s, -webkit-transform linear 0.2s; }
     .gm-search__fullscreen-container .gm-search__close:hover {
       -webkit-transform: scale(1.1);
               transform: scale(1.1); }
@@ -3663,19 +3662,6 @@ NAVBAR GENERAL STYLES
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center; }
-
-.gm-navbar--has-divider .gm-navbar-nav > li:not(:last-of-type) > .gm-anchor {
-  position: relative; }
-  .gm-navbar--has-divider .gm-navbar-nav > li:not(:last-of-type) > .gm-anchor::before {
-    position: absolute;
-    width: 1px;
-    height: 30px;
-    opacity: 0.4;
-    content: '';
-    right: 0;
-    top: 50%;
-    -webkit-transform: translateY(-50%);
-            transform: translateY(-50%); }
 
 .gm-menu-item__txt-wrapper {
   position: relative;
