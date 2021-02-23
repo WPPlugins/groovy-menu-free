@@ -1,7 +1,7 @@
 <?php defined( 'ABSPATH' ) || die( 'This script cannot be accessed directly.' );
 /*
 Plugin Name: Groovy Menu (free)
-Version: 1.2.13
+Version: 1.2.14
 Description: Groovy menu is a modern adjustable and flexible menu designed for creating mobile-friendly menus with a lot of options.
 Plugin URI: https://groovymenu.grooni.com/
 Author: Grooni.com
@@ -31,7 +31,7 @@ if ( ! defined( 'GROOVY_MENU_LVER' ) ) {
 	return;
 }
 
-define( 'GROOVY_MENU_VERSION', '1.2.13' );
+define( 'GROOVY_MENU_VERSION', '1.2.14' );
 define( 'GROOVY_MENU_DB_VER_OPTION', 'groovy_menu_db_version' );
 define( 'GROOVY_MENU_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GROOVY_MENU_URL', plugin_dir_url( __FILE__ ) );
@@ -399,7 +399,9 @@ function groovy_menu_js_request( $uniqid, $return_string = false ) {
 
 	$groovyMenuSettings['gm-uniqid'][ $preset_id ] = $uniqid;
 
-	$additional_js = 'var groovyMenuSettings = ' . wp_json_encode( $groovyMenuSettings_json ) . ';
+	$additional_js      = '';
+	$additional_js_var  = 'var groovyMenuSettings = ' . wp_json_encode( $groovyMenuSettings_json ) . ';';
+	$additional_js_init = '
 document.addEventListener("DOMContentLoaded", function () {
 	let gmNavNodes = document.querySelectorAll(\'.gm-navbar\');
 	if (gmNavNodes) {
@@ -408,6 +410,9 @@ document.addEventListener("DOMContentLoaded", function () {
 		});
 	}
 });';
+
+	$additional_js .= apply_filters( 'groovy_menu_additional_js_front__var', $additional_js_var, $groovyMenuSettings_json );
+	$additional_js .= apply_filters( 'groovy_menu_additional_js_front__init', $additional_js_init, $preset_id );
 
 	if ( $return_string ) {
 		$tag_name = 'script';
