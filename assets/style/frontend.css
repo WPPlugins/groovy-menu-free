@@ -526,6 +526,22 @@ body:not(.fl-builder-edit) {
 .gm-dropdown:not(.gm-open) .gm-dropdown-menu-wrapper {
   overflow: hidden; }
 
+.gm-action__gm_main_menu_actions_button_first,
+.gm-action__gm_main_menu_actions_button_last {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row; }
+
 /************************************
 GROOVY TOOLBAR
 *************************************/
@@ -758,6 +774,24 @@ GROOVY TOOLBAR
 .gm-navbar .gm-toolbar-nav .menu-item,
 .gm-navbar #gm-toolbar .gm-toolbar-nav-container ul {
   padding: 0; }
+
+.gm-action__gm_toolbar_left_first,
+.gm-action__gm_toolbar_left_last,
+.gm-action__gm_toolbar_right_first,
+.gm-action__gm_toolbar_right_last {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row; }
 
 /***************************************
 GROOVY SEARCH
@@ -1472,7 +1506,10 @@ NAVBAR GENERAL STYLES
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
-  margin: 0 24px; }
+  margin: 0 24px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center; }
 
 .gm-navbar.gm-navbar--style-1 .gm-inner,
 .gm-navbar.gm-navbar--style-1 .gm-inner > .gm-container,
@@ -1916,7 +1953,8 @@ NAVBAR GENERAL STYLES
 @media not all and (-webkit-min-device-pixel-ratio: 0), not all and (-o-min-device-pixel-ratio: 0/1), not all and (min-resolution: 0.001dpcm) {
   @supports (-webkit-appearance: none) {
     .gm-navbar.gm-navbar--style-5 .gm-main-menu-wrapper.ps,
-    .gm-navbar.gm-navbar--style-4 .gm-main-menu-wrapper.ps {
+    .gm-navbar.gm-navbar--style-4 .gm-main-menu-wrapper.ps,
+    .gm-navbar.gm-navbar--style-3 .gm-main-menu-wrapper.ps {
       overflow: visible !important; } } }
 
 .et-db #et-boc .et-l .et-fb-modules-list ul > li.grooni_groovymenu::before,
@@ -3262,11 +3300,11 @@ NAVBAR GENERAL STYLES
   width: 32px;
   height: 32px;
   cursor: pointer;
-  -webkit-transition: -webkit-transform linear .2s;
-  transition: -webkit-transform linear .2s;
-  -o-transition: transform linear .2s;
-  transition: transform linear .2s;
-  transition: transform linear .2s, -webkit-transform linear .2s; }
+  -webkit-transition: -webkit-transform linear 0.2s;
+  transition: -webkit-transform linear 0.2s;
+  -o-transition: transform linear 0.2s;
+  transition: transform linear 0.2s;
+  transition: transform linear 0.2s, -webkit-transform linear 0.2s; }
 
 .gm-action__gm_before_mobile_hamburger,
 .gm-action__gm_after_mobile_hamburger {
