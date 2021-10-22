@@ -1733,7 +1733,7 @@ NAVBAR GENERAL STYLES
   -o-transition: all 0.2s;
   transition: all 0.2s; }
 
-.gm-navbar--has-shadow:not(.gm-navbar-sticky-toggle) .gm-inner {
+.gm-navbar--has-shadow:not(.gm-navbar-sticky-toggle):not(.gm-navbar--style-4) .gm-inner {
   -webkit-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
           box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
 
