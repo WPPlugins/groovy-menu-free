@@ -1,10 +1,10 @@
 === Groovy Menu Plugin (Free) ===
 Contributors: Grooni
-Tags: mega menu, megamenu, navigation, mobile menu, drop down, menu, responsive, responsive menu, sticky menu, vertical menu, horizontal menu, ajax cart
+Tags: mega menu, responsive menu, sticky menu, drop down, ajax cart
 Requires at least: 4.9.7
-Tested up to: 5.8
+Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 1.3.8
+Stable tag: 1.4.11
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -13,29 +13,38 @@ Groovy Menu is a Free responsive Mega Menu plugin that will allow you easily to 
 == Description ==
 [Mega Menu Pro](https://codecanyon.net/item/groovy-menu-wordpress-mega-menu-plugin/23049456) | [Demo](https://groovymenu.grooni.com/) | [Documentation](https://grooni.com/docs/groovy-menu/) | [Video tutorials](https://www.youtube.com/channel/UCpbGGAUnqSLwCAoNgm5uAKg)
 
-Groovy Menu is a responsive and free [Mega Menu WordPress plugin](https://groovymenu.grooni.com/) that will allow you easily to add an awesome menu on your site and improve website navigation. Is an easy to customize, just need to upload your logo and fit your own colors, fonts and sizes.
+Groovy Mega Menu is a responsive and free [Mega Menu WordPress plugin](https://groovymenu.grooni.com/) that will allow you easily to add an awesome menu on your site and improve website navigation. Is an easy to customize, just need to upload your logo and fit your own colors, fonts and sizes.
 https://youtu.be/w1SIBwMdfn8
+
+https://youtu.be/_f-11Ujp410
+
+
 View more video tutorials: [Mega Menu Tutorials](https://www.youtube.com/channel/UCpbGGAUnqSLwCAoNgm5uAKg)
 
 = Features =
 * Mega Menu
-* Vertical menu
-* One-page menu
+* Horizontal menu
+* Vertical menu (as hamburger menu)
+* Onepage menu
 * Dropdown menu
 * Submenu
+* Topbar header
 * Toolbar menu
 * Ajax Cart
-* DIVI Compatible
+* DIVI Compatible (without mega menu module)
 * Avada Fusion Builder Compatible
 * Elementor Compatible
 * [WooCommerce Mega menu](https://groovymenu.grooni.com/shop/)
-* Responsive menu
-* Fullwidth mega menu
+* Responsive layout
+* Full width mega menu
 * Mobile menu
-* RTL Support
-* WPML Ready
+* Mega menu mobile
+* Mobile slide menu
+* Custom block in menu predefined areas (partially)
 * Multi-level menu support
 * Smooth scroll
+* RTL Ready
+* WPML / Polylang compatible
 * GDPR Compliance
 * Preview mode
 * 2 hover types
@@ -51,24 +60,29 @@ Elementor, DIVI, WPBakery
 * [Divi Mega menu](https://groovymenu.grooni.com/divi-mega-menu/)
 * Divi Fullwidth Module
 * Divi Regular Module
-* Many header layouts
-* Online preset library with pre-made presets
+* [Elementor Mega Menu](https://groovymenu.grooni.com/standard-wordpress-menu-plugin/)
+* WPBakery Mega Menu (ex Visual Composer)
 * Vertical menu
 * Icon menu
 * Sticky menu
 * Fixed menu
-* Off-canvas navigation
-* Hamburger menu
-* Submenu
+* Off canvas menu
+* Custom badges for menu items (icon, text, image)
 * Sidebar menu
-* Custom menu badges (icon, text, image)
-* User roles with user role plugins
-* Set specific menu for the taxonomies
+* Expandable menu
+* Collapse sidebar menu
+* Secondary navigation bar
+* Custom block in menu predefined areas
+* Secondary navigation bar
+* Additional sidebar menu
+* Full width menu
+* Many header layouts
+* Online library preset
 * Premium Support
 * Theme Developers features
-* [Elementor Mega Menu](https://groovymenu.grooni.com/standard-wordpress-menu-plugin/)
-* WPBakery Mega Menu
-* Mega menu for Visual Composer
+* User roles with user role plugins
+* Set specific menu for the taxonomies
+
 Get max from your site menu with the Groovy Mega Menu PRO for WP.
 
 = Page Builders compatibility =
@@ -86,7 +100,7 @@ Get max from your site menu with the Groovy Mega Menu PRO for WP.
 
 
 = Plugin compatibility =
-WooCommerce, Contact Form 7,  Slider Revolution, ConvertPlug, WPML,
+WooCommerce, Contact Form 7,  Slider Revolution, ConvertPlug, WPML, Polylang,
 Ninja forms, Elementor PRO, Cache plugins such as WP Rocket, W3 Total Cache,
 Fastest Cache, Hummingbird, Super Cache, Autoptimize, WP Optimize. Cache Enabler and others.
 
@@ -107,6 +121,30 @@ Please read [this](https://grooni.com/docs/groovy-menu/global-settings-2/logo-se
 == Additional Info ==
 The source code of the plugin can be found at [GitHub](https://github.com/grooni/groovy-wordpress-mega-menu-plugin)
 
+== Source and build ==
+The human-readable source code used to generate the JavaScript and CSS files in `assets/js` and `assets/style` is maintained at:
+https://github.com/grooni/groovy-wordpress-mega-menu-plugin
+
+Build steps:
+1. Clone the repository.
+2. Run `npm ci`.
+3. Ensure PHP has the ZipArchive extension installed.
+4. Run `npm run build:assets` to rebuild JavaScript, CSS, images, and fonts from `src/`.
+5. Run `php build.php` to create `groovy-menu.zip`.
+
+The release package contains compiled assets for WordPress.org distribution. The source files and build configuration are available in the public repository above.
+
+== External services ==
+This plugin can connect to external services when the related feature is used.
+
+Google Fonts: this plugin loads selected fonts from `fonts.googleapis.com` and `fonts.gstatic.com` in the admin area and on the front end when Google Fonts are enabled. The requested font family, style, browser request data, and site visitor IP address may be sent to Google when the font CSS or font files are requested. Service provider: Google. Terms: https://policies.google.com/terms Privacy: https://policies.google.com/privacy
+
+Google Webfonts Helper: this plugin uses `google-webfonts-helper.herokuapp.com` to list Google Fonts metadata and download selected font files when the local Google Fonts feature is used by an administrator. The selected font family, variants, subsets, and requested font formats are sent in the request. Service provider: Google Webfonts Helper hosted on Heroku/Salesforce. Source: https://github.com/majodev/google-webfonts-helper Terms: https://www.salesforce.com/company/legal/sfdc-website-terms-of-service/ Privacy: https://www.salesforce.com/company/privacy/
+
+Grooni icon pack service: this plugin can connect to `license.grooni.com` to download optional icon packs when an administrator explicitly uses the icon pack installation feature. The requested icon pack name and standard request metadata may be sent. Service provider: Grooni. Terms: https://grooni.com/terms-and-conditions/ Privacy: https://grooni.com/privacy-policy/
+
+Grooni preset and theme integration services: this plugin can connect to `api.groovy.grooni.com` to fetch online preset library data and to `updates.grooni.com` to check available theme integration data when those admin features are used. The request can include the current theme name and preset identifier. Service provider: Grooni. Terms: https://grooni.com/terms-and-conditions/ Privacy: https://grooni.com/privacy-policy/
+
 == Screenshots ==
 1. Classic dropdown menu.
 2. Dashboard.
@@ -115,6 +153,86 @@ The source code of the plugin can be found at [GitHub](https://github.com/grooni
 5. Mega menu with menu blocks.
 
 == Changelog ==
+
+= 1.4.11 =
+* Security: Fixed reflected XSS in Customizer settings handling affecting pages rendered with the [groovy_menu] shortcode.
+* Security: Require an authorized Customizer preview and a valid nonce before accepting request-supplied settings.
+* Security: Restrict Custom JavaScript preview overrides to users with the unfiltered_html capability.
+* Thanks to kta1kri for responsibly reporting this issue.
+
+= 1.4.10 =
+* Add: Selected top-level item state for Classic menus, with hover/open triggers, scoped background colors, and Alternative Logo switching.
+* Add: Groovy Bookmark Manager panel on the Welcome page.
+* Improve: Added logo upload guidance and direct links to Global Settings > Logo.
+* Improve: Clarified existing Global Settings > Tools labels and descriptions.
+* Fix: Avoided editor errors when a preset uses an unavailable hover style.
+* Maintenance: Replaced legacy ZIP packaging dependencies with PHP ZipArchive.
+* Update: Rebuilt shared JavaScript with updated Axios and Lodash dependencies.
+* Maintenance: Updated the asset build toolchain.
+* Maintenance: Updated the BrowserSync WebSocket dependency used during development.
+* Update: Updated the translation template and Russian translations.
+
+= 1.4.8 =
+* Fix: Resolved a dashboard fatal error introduced in 1.4.7 when opening the main settings page after updating from an older version.
+* Fix: Restored the main presets dashboard screen for updated installations.
+* Fix: Avoided menu walker warnings on newer WordPress/PHP environments when a menu item object does not include an ID.
+* Maintenance: Reduced the readme tag list to meet the WordPress.org five-tag limit.
+
+= 1.4.7 =
+* Fix: Removed remaining FREE-version runtime restrictions for built-in preset, import, duplicate, online library, taxonomy assignment, post-level preset, menu item option, header style, and hover style functionality.
+
+= 1.4.6 =
+* Fix: Removed trialware-style locked PRO preset actions and license registration flows from the FREE package.
+* Fix: Added stricter nonce and capability checks for preview, preset style saving, import/export-related actions, and dashboard settings.
+* Fix: Improved validation and sanitization for preview images, customizer data, taxonomy menu metadata, compiled CSS, and saved settings.
+* Fix: Improved escaping for debug output, textarea fields, icon modal HTML, and global settings tabs.
+* Fix: Replaced front-end request-level output buffering with wp_body_open based auto-integration output.
+
+= 1.4.5 =
+* Fix: Improved compatibility with WordPress 7.0 and newer debug behavior.
+* Fix: Moved translation loading and nav menu registration to safe WordPress hooks.
+* Fix: Replaced deprecated PHP string sanitization in virtual pages.
+* Fix: Sanitized nonce and request data handling in admin actions.
+* Fix: Escaped admin output, URLs, JSON attributes, and menu walker fields.
+* Fix: Returned an error response for failed nonce checks in AJAX settings saves.
+* Fix: Preserved Crane theme integration logic while moving translated labels to a safe hook.
+* Docs: Documented generated asset source, build steps, and external services.
+
+= 1.4.3 =
+* Fix: Minimalistic menu bug with submenu gap on iOS.
+* Fix: Bug with Expanding sidebar right side on MacOS/iOS in Chrome browser.
+
+= 1.4.2 =
+* Fix: Show desktop version of $gm_main_menu_actions_button_first & $gm_main_menu_actions_button_last even if there are no action buttons.
+* Fix: Fixed fadeout animation for close dropdown event that before missed in 2.x version.
+* Fix: Fixed bug when background for dropdowns couldn't be set under "Appearance > Menus > Groovy menu item options > Background image for next level dropdown".
+* Fix: Fixed a look of popup of featured image beside dropdowns.
+* Fix: Broken view of menu in preset preview has been fixed.
+
+= 1.4.1.1 =
+* HotFix: Additional menu Dropdown appearance style.
+
+= 1.4.1 =
+* Add: Option for additional menu that allow to show submenu on click or hover.
+* Add: Added option to set own font for additional menu.
+* Add: Added compatibility with Bricks page builder.
+* Fix: Error Message deprecated $render_slug on PHP 8+
+
+= 1.4.0 =
+* Improve: The plugin has been highly optimized, the size of the main frontend.js file has been reduced by more than 3 times.
+* Fix: Fixed display of mobile hamburger in some cases.
+
+= 1.3.10 =
+* Add: Added the ability to display the "X" icon for closing the menu for the mobile version, without using the "Animated Hamburger menu" setting.
+* Add: New feature for displaying the close icon "X" of the menu for the desktop version of Minimalistic style.
+* Add: New setting for vertical positioning of menu items in the desktop Minimalistic style "Menu list alignment".
+* Add: New setting for mobile positioning of menu items in the horizontal plane "Menu items horizontal Align".
+* Fix: Now in the desktop the Minimalistic style submenu matches the width of the setting in "General > Submenu > Submenu width".
+
+= 1.3.9 =
+* Fix: Fixed logic for choosing one active menu integration under the integrations section.
+* Fix: Determinated and fixed a bug with incorrect working of background image on iOS devices with active option "background-size: cover".
+* Fix: Fixed bug with some sub-menu opening on iPad.
 
 = 1.3.8 =
 * Add: Added new options for submenu opening as "On click" that allow opening submenus only at click on the caret.

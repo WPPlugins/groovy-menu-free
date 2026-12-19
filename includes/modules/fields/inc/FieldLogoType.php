@@ -16,13 +16,18 @@ class FieldLogoType extends \GroovyMenu\FieldField {
 			<?php foreach ( $this->field['options'] as $key => $option ) { ?>
 				<label
 					class="gm-gui__logotype<?php echo ( $this->getValue() === $key ) ? ' gm-gui__logotype--selected' : ''; ?>">
-					<img src="<?php echo GROOVY_MENU_URL; ?>assets/images/logo-type-<?php echo esc_attr( $key ); ?>.png" alt="">
+					<img src="<?php echo esc_url( GROOVY_MENU_URL ); ?>assets/images/logo-type-<?php echo esc_attr( $key ); ?>.png" alt="">
 					<input data-name="<?php echo esc_attr( $this->name ); ?>" type="radio"
 					       name="<?php echo esc_attr( $this->getName() ); ?>"
 					       value="<?php echo esc_attr( $key ); ?>" <?php echo ( $this->getValue() === $key ) ? 'checked' : ''; ?>>
 				</label>
 			<?php } ?>
 		</div>
+		<?php if ( ! empty( $this->field['image_description'] ) ) { ?>
+			<p class="gm-gui__module__info gm-logo-type-image-note"<?php echo ( 'img' !== $this->getValue() ) ? ' hidden' : ''; ?>>
+				<?php echo wp_kses_post( $this->field['image_description'] ); ?>
+			</p>
+		<?php } ?>
 		<?php
 	}
 

@@ -44,6 +44,12 @@ return array(
 				'description' => esc_html__( "The option sets logo by default which will be applied to each state if any other doesn't exists.", 'groovy-menu' ),
 				'reset'       => false,
 			),
+			'logo_alt'               => array(
+				'type'        => 'media',
+				'title'       => esc_html__( 'Alternative logo', 'groovy-menu' ),
+				'description' => esc_html__( 'Upload the logo used when a selected top-level menu item is active. Enable "Switch logo to alternative on selected item state" in the Classic preset and "Use selected item state" for the menu item in Appearance > Menus.', 'groovy-menu' ),
+				'reset'       => false,
+			),
 			'logo_mobile'        => array(
 				'type'        => 'media',
 				'title'       => esc_html__( 'Mobile logo', 'groovy-menu' ),
@@ -415,8 +421,8 @@ return array(
 	'tools'      => array(
 		'title'  => esc_html__( 'Tools', 'groovy-menu' ),
 		'fields' => array(
-			'wrapper_tag'                 => array(
-				'title'   => esc_html__( 'Wrapper HTML tag for Groovy Menu', 'groovy-menu' ),
+			'wrapper_tag'                     => array(
+				'title'   => esc_html__( 'Groovy Menu wrapper HTML tag', 'groovy-menu' ),
 				'type'    => 'select',
 				'options' => array(
 					'header' => esc_html__( 'HEADER', 'groovy-menu' ),
@@ -424,65 +430,65 @@ return array(
 				),
 				'default' => 'header',
 			),
-			'admin_walker_priority'       => array(
+			'admin_walker_priority'           => array(
 				'type'        => 'checkbox',
-				'title'       => esc_html__( 'Toggle visibility of Groovy menu settings at Appearance &gt; Menus', 'groovy-menu' ),
+				'title'       => esc_html__( 'Prioritize Groovy Menu settings in Appearance &gt; Menus', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'The theme or another plugin can override the visibility of the Groovy menu settings at Appearance &gt; Menus. To show up Groovy menus settings instead, use this option.', 'groovy-menu' ),
+				'description' => esc_html__( 'Enable this option if a theme or another plugin hides or overrides Groovy Menu settings in Appearance &gt; Menus.', 'groovy-menu' ),
 			),
-			'frontend_init_alt'           => array(
+			'frontend_init_alt'               => array(
 				'type'        => 'checkbox',
 				'title'       => esc_html__( 'Alternative JavaScript initialization', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'If enabled can help in cases where third party caching plugins have hard-coded JavaScript output.', 'groovy-menu' ),
+				'description' => esc_html__( 'This option may help when a third-party caching plugin produces hard-coded JavaScript output.', 'groovy-menu' ),
 			),
-			'frontend_init_immediately'   => array(
+			'frontend_init_immediately'       => array(
 				'type'        => 'checkbox',
 				'title'       => esc_html__( 'Run JavaScript initialization as soon as possible', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'If disabled, then initialization occurs on the JavaScript event "DOMContentLoaded". If enabled, then initialization is performed immediately. It can help in cases where third-party caching plugins have combined all JavaScript into one file and load it after the "DOMContentLoaded" event.', 'groovy-menu' ),
+				'description' => esc_html__( 'When disabled, initialization runs on the "DOMContentLoaded" JavaScript event. When enabled, it runs immediately. This may help when a third-party caching plugin combines all JavaScript into one file and loads it after the event has fired.', 'groovy-menu' ),
 			),
-			'enable_critical_inline_css'  => array(
+			'enable_critical_inline_css'      => array(
 				'type'        => 'checkbox',
 				'title'       => esc_html__( 'Enable inline critical CSS', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'Adds CSS rules in front of the Groovy Menu HTML that describes the default sizes of menus and hidden elements.', 'groovy-menu' ),
+				'description' => esc_html__( 'Adds CSS before the Groovy Menu HTML to define the initial menu dimensions and keep elements hidden until initialization.', 'groovy-menu' ),
 			),
-			'google_fonts_local'          => array(
+			'google_fonts_local'              => array(
 				'type'        => 'checkbox',
-				'title'       => esc_html__( 'Use local google fonts', 'groovy-menu' ),
+				'title'       => esc_html__( 'Use local Google Fonts', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'For presets settings. When turning on, the Google fonts will be connected from local upload folder. Turning off option for use the Google CDN service.', 'groovy-menu' ),
+				'description' => esc_html__( 'Load Google Fonts used by presets from the local uploads directory. Disable this option to load them from Google servers.', 'groovy-menu' ),
 			),
-			'disable_local_font_awesome'  => array(
+			'disable_local_font_awesome'      => array(
 				'type'        => 'checkbox',
 				'title'       => esc_html__( 'Disable Font Awesome', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'Disable loading Font Awesome from Groovy menu at the front-end side of the site', 'groovy-menu' ),
+				'description' => esc_html__( 'Prevent Groovy Menu from loading Font Awesome on the front end.', 'groovy-menu' ),
 			),
-			'disable_local_font_internal' => array(
+			'disable_local_font_internal'     => array(
 				'type'        => 'checkbox',
-				'title'       => esc_html__( 'Disable internal Font', 'groovy-menu' ),
+				'title'       => esc_html__( 'Disable internal font', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'Disable loading internal Font from Groovy menu (search, mini-cart icons) at the front-end side of the site', 'groovy-menu' ),
+				'description' => esc_html__( 'Prevent Groovy Menu from loading its internal icon font for search and mini-cart icons on the front end.', 'groovy-menu' ),
 			),
-			'allow_use_font_preloader'    => array(
+			'allow_use_font_preloader'        => array(
 				'type'        => 'checkbox',
-				'title'       => esc_html__( 'Allow use preloader for internal fonts', 'groovy-menu' ),
+				'title'       => esc_html__( 'Preload Groovy Menu fonts', 'groovy-menu' ),
 				'default'     => true,
-				'description' => esc_html__( 'Add preload link tag', 'groovy-menu' ),
+				'description' => esc_html__( 'Add preload link tags for fonts loaded by Groovy Menu.', 'groovy-menu' ),
 			),
-			'remove_breaking_p_tag'       => array(
+			'remove_breaking_p_tag'           => array(
 				'type'        => 'checkbox',
-				'title'       => esc_html__( 'Clean &lt;P&gt; tag from Menu blocks', 'groovy-menu' ),
+				'title'       => esc_html__( 'Remove unwanted &lt;p&gt; tags from Menu Blocks', 'groovy-menu' ),
 				'default'     => true,
-				'description' => esc_html__( 'Wordpress inserts paragraphs instead of line breaks by default. Sometimes replacing double line breaks with paragraph elements works with errors inside shortcodes.', 'groovy-menu' ),
+				'description' => esc_html__( 'WordPress automatically inserts paragraph tags. Enable this option to remove unwanted &lt;p&gt; tags that can break shortcodes in Menu Blocks.', 'groovy-menu' ),
 			),
-			'uninstall_data'              => array(
+			'uninstall_data'                  => array(
 				'type'        => 'checkbox',
-				'title'       => esc_html__( 'Remove All Data after uninstall', 'groovy-menu' ),
+				'title'       => esc_html__( 'Remove all data when uninstalling', 'groovy-menu' ),
 				'default'     => false,
-				'description' => esc_html__( 'This tool will remove Groovy menu, Presets and other data when using the "Delete" link on the plugins screen.', 'groovy-menu' ),
+				'description' => esc_html__( 'Delete all Groovy Menu presets, settings, and other data when the plugin is deleted from the Plugins screen.', 'groovy-menu' ),
 				'title_class' => 'gm-delete-warn',
 			),
 		),

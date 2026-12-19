@@ -1,0 +1,1 @@
+/*! Pickr 1.10.3 MIT | https://github.com/simonwep/pickr */

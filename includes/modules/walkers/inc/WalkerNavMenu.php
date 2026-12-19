@@ -59,6 +59,7 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 	const GM_BADGE_CONTAINER_PADDING = 'groovy_menu_badge_container_padding';
 	const GM_BADGE_CONTAINER_RADIUS = 'groovy_menu_badge_container_radius';
 	const GM_BADGE_CONTAINER_BG = 'groovy_menu_badge_container_bg';
+	const SELECTED_ITEM_STATE = 'groovy_menu_selected_item_state';
 
 	/**
 	 * Mass meta storage
@@ -170,6 +171,15 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'default'     => false,
 					'save_id'     => self::DO_NOT_SHOW_TITLE,
 				],
+				'selected-item-state'              => [
+					'id'          => 'selected-item-state',
+					'label'       => esc_attr__( 'Use selected item state', 'groovy-menu' ),
+					'description' => esc_attr__( 'Enable this option for menu items that should activate the selected item state, including opened submenu background colors and the Alternative Logo configured in the assigned Groovy Menu preset.', 'groovy-menu' ),
+					'type'        => 'checkbox',
+					'default'     => false,
+					'save_id'     => self::SELECTED_ITEM_STATE,
+					'depth'       => 0,
+				],
 				'megamenu-dropdown-custom-width'   => [
 					'id'          => 'megamenu-dropdown-custom-width',
 					'label'       => esc_attr__( 'Dropdown custom width', 'groovy-menu' ),
@@ -213,35 +223,32 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 				],
 				'megamenu-bg'                      => [
 					'id'          => 'megamenu-bg',
-					'label'       => esc_attr__( 'Mega menu background image', 'groovy-menu' ),
+					'label'       => esc_attr__( 'Background image for next level dropdown', 'groovy-menu' ),
 					'description' => '',
 					'type'        => 'media',
 					'default'     => '',
 					'save_id'     => self::MEGAMENU_BACKGROUND,
 					'depth'       => 0,
-					'field_class' => 'megamenu-options-depend',
 				],
 				'megamenu-bg-position'             => [
 					'id'          => 'megamenu-bg-position',
-					'label'       => esc_attr__( 'Mega menu columns', 'groovy-menu' ),
+					'label'       => esc_attr__( 'Background image position', 'groovy-menu' ),
 					'choices'     => self::$backgroundPositions,
 					'description' => '',
 					'type'        => 'select',
 					'default'     => 'top center',
 					'save_id'     => self::MEGAMENU_BACKGROUND_POSITION,
 					'depth'       => 0,
-					'field_class' => 'megamenu-options-depend',
 				],
 				'megamenu-bg-repeat'               => [
 					'id'          => 'megamenu-bg-repeat',
-					'label'       => esc_attr__( 'Background repeat', 'groovy-menu' ),
+					'label'       => esc_attr__( 'Background image repeat', 'groovy-menu' ),
 					'choices'     => self::$backgroundRepeats,
 					'description' => '',
 					'type'        => 'select',
 					'default'     => 'repeat',
 					'save_id'     => self::MEGAMENU_BACKGROUND_REPEAT,
 					'depth'       => 0,
-					'field_class' => 'megamenu-options-depend',
 				],
 				'megamenu-bg-size'                 => [
 					'id'          => 'megamenu-bg-size',
@@ -252,7 +259,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'default'     => 'full',
 					'save_id'     => self::MEGAMENU_BACKGROUND_SIZE,
 					'depth'       => 0,
-					'field_class' => 'megamenu-options-depend',
 				],
 				// ------------------------------------------------------------------------------- Thumbnail settings
 				'thumb-enable'                     => [
@@ -262,7 +268,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'checkbox',
 					'default'     => false,
 					'save_id'     => self::GM_THUMB_ENABLE,
-					'lver'        => false,
 				],
 				'thumb-position'                   => [
 					'id'          => 'thumb-position',
@@ -272,7 +277,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'select',
 					'default'     => 'above',
 					'save_id'     => self::GM_THUMB_POSITION,
-					'lver'        => false,
 					'field_class' => 'gm-thumb-field',
 				],
 				'thumb-max-height'                 => [
@@ -285,7 +289,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'max-value'   => '3200',
 					'value-type'  => 'px',
 					'save_id'     => self::GM_THUMB_MAX_HEIGHT,
-					'lver'        => false,
 					'field_class' => 'gm-thumb-field',
 				],
 				'thumb-with-url'                   => [
@@ -295,7 +298,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'checkbox',
 					'default'     => false,
 					'save_id'     => self::GM_THUMB_WITH_URL,
-					'lver'        => false,
 					'field_class' => 'gm-thumb-field',
 				],
 				'thumb-image'                      => [
@@ -305,7 +307,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'media',
 					'default'     => '',
 					'save_id'     => self::GM_THUMB_IMAGE,
-					'lver'        => false,
 					'field_class' => 'gm-thumb-field gm-thumb--image',
 				],
 				// ------------------------------------------------------------------------------------------- BADGE
@@ -316,7 +317,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'checkbox',
 					'default'     => false,
 					'save_id'     => self::GM_BADGE_ENABLE,
-					'lver'        => false,
 				],
 				'badge-placement'                  => [
 					'id'          => 'badge-placement',
@@ -326,7 +326,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'select',
 					'default'     => 'left',
 					'save_id'     => self::GM_BADGE_PLACEMENT,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-general-position'           => [
@@ -337,7 +336,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'select',
 					'default'     => 'relative',
 					'save_id'     => self::GM_BADGE_GENERAL_POSITION,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-x-position'                 => [
@@ -347,7 +345,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'text',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_X_POSITION,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-y-position'                 => [
@@ -357,7 +354,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'text',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_Y_POSITION,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-container-padding'          => [
@@ -367,7 +363,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'text',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_CONTAINER_PADDING,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-container-radius'           => [
@@ -377,7 +372,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'text',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_CONTAINER_RADIUS,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-container-bg'               => [
@@ -387,7 +381,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'color',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_CONTAINER_BG,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-type'                       => [
@@ -398,7 +391,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'select',
 					'default'     => 'icon',
 					'save_id'     => self::GM_BADGE_TYPE,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-field--shared',
 				],
 				'badge-image'                      => [
@@ -408,7 +400,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'media',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_IMAGE,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--image',
 				],
 				'badge-icon'                       => [
@@ -418,7 +409,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'iconpicker',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_ICON,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--icon',
 				],
 				'badge-icon-size'                  => [
@@ -431,7 +421,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'max-value'   => '2000',
 					'value-type'  => 'px',
 					'save_id'     => self::GM_BADGE_ICON_SIZE,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--icon',
 				],
 				'badge-icon-color'                 => [
@@ -441,7 +430,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'color',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_ICON_COLOR,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--icon',
 				],
 				'badge-text'                       => [
@@ -451,7 +439,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'text',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_TEXT,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--text',
 				],
 				'badge-text-font-family'           => [
@@ -462,7 +449,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'font',
 					'default'     => 'inherit',
 					'save_id'     => self::GM_BADGE_TEXT_FONT_FAMILY,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--text',
 				],
 				'badge-text-font-variant'          => [
@@ -473,7 +459,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'font_variant',
 					'default'     => 'inherit',
 					'save_id'     => self::GM_BADGE_TEXT_FONT_VARIANT,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--text',
 				],
 				'badge-text-font-size'             => [
@@ -486,7 +471,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'max-value'   => '512',
 					'value-type'  => 'px',
 					'save_id'     => self::GM_BADGE_TEXT_FONT_SIZE,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--text',
 				],
 				'badge-text-font-color'            => [
@@ -496,7 +480,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'type'        => 'color',
 					'default'     => '',
 					'save_id'     => self::GM_BADGE_TEXT_FONT_COLOR,
-					'lver'        => false,
 					'field_class' => 'gm-badge-field gm-badge-type--text',
 				],
 				// ------------------------------------------------------------------------------------------- OTHER
@@ -514,7 +497,6 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 					'description' => '',
 					'type'        => 'checkbox',
 					'default'     => false,
-					'lver'        => false,
 					'save_id'     => self::MEGAMENU_META_POST_NOT_MOBILE,
 				],
 				'frozen-link'                      => [
@@ -805,6 +787,25 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 	 *
 	 * @return bool
 	 */
+	protected function selectedItemState( $item ) {
+		$item_id = $this->getId( $item );
+		if ( empty( $item_id ) ) {
+			return false;
+		}
+
+		$val = $this->getGMNavMenuMetaWithCheck( $item_id, self::SELECTED_ITEM_STATE, true );
+		if ( '' === $val ) {
+			$val = false;
+		}
+
+		return $val;
+	}
+
+	/**
+	 * @param object $item Object with menu item meta data.
+	 *
+	 * @return bool
+	 */
 	protected function doNotShowTitle( $item ) {
 		$item_id = $this->getId( $item );
 		if ( empty( $item_id ) ) {
@@ -958,7 +959,8 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 			return null;
 		}
 
-		$val = $this->getGMNavMenuMetaWithCheck( $item_id, self::MENU_BLOCK_URL, true );
+		// groovy_menu_block_url
+		$val = get_post_meta( $item_id, self::MENU_BLOCK_URL, true );
 		$val = $val ? esc_url( $val ) : $reserveUrl;
 
 		return $val;
@@ -1093,7 +1095,43 @@ class WalkerNavMenu extends Walker_Nav_Menu {
 
 				$mm_content = ob_get_clean();
 
+
+				// All other cases.
 			} else {
+
+				// Check Bricks builder content.
+				if ( defined( 'BRICKS_DB_PAGE_CONTENT' ) && class_exists( '\Bricks\Frontend' ) && class_exists( '\Bricks\Assets' ) ) {
+
+					$bricks_data = get_post_meta( $post_id, BRICKS_DB_PAGE_CONTENT, true );
+
+					// Check for old section, row, column layout syntax
+					if ( ! isset( $bricks_data[0]['parent'] ) ) {
+						$bricks_data = get_post_meta( $post_id, '_bricks_page_content', true );
+					}
+
+					if ( ! empty( $bricks_data ) && is_array( $bricks_data ) && method_exists( '\Bricks\Frontend', 'render_data' ) ) {
+
+						// Store the current main render_data \Bricks\Frontend::$elements
+						$store_elements = \Bricks\Frontend::$elements;
+
+						$bricks_content = \Bricks\Frontend::render_data( $bricks_data, $post_id, 'content', true );
+
+						// Reset the main render_data \Bricks\Frontend::$elements
+						\Bricks\Frontend::$elements = $store_elements;
+
+
+						\Bricks\Assets::$inline_css['content'] = '';
+
+						\Bricks\Assets::generate_css_from_elements( $bricks_data, 'content' );
+						$inline_css = \Bricks\Assets::$inline_css['content'];
+
+						\Bricks\Assets::$inline_css['content'] = '';
+
+						$bricks_content .= "\n <style>{$inline_css}</style>";
+
+						return $bricks_content;
+					}
+				}
 
 				$raw_content = empty( $post->post_content ) ? '' : $post->post_content;
 

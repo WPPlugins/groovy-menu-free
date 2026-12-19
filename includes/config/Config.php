@@ -12,6 +12,13 @@ $nav_menus_c = $none_arr + GroovyMenuUtils::getNavMenus();
 $nav_menus   = $default_arr + $none_arr + GroovyMenuUtils::getNavMenus();
 
 
+$global_logo_settings_url = add_query_arg(
+	'gm-open-global-settings',
+	'logo',
+	admin_url( 'admin.php?page=groovy_menu_settings' )
+);
+$global_logo_settings_link = '<a class="gm-global-logo-settings-link" href="' . esc_url( $global_logo_settings_url ) . '" target="_blank" rel="noopener">' . esc_html__( 'Global Settings > Logo', 'groovy-menu' ) . '</a>';
+
 return array(
 	'general' => array(
 		'title'  => esc_html__( 'General', 'groovy-menu' ),
@@ -1091,14 +1098,31 @@ return array(
 				'type'      => 'group',
 				'serialize' => false,
 			),
-			'logo_type'                                             => array(
-				'title'   => esc_html__( 'Logo type', 'groovy-menu' ),
-				'type'    => 'logoType',
-				'default' => 'text',
-				'options' => array(
+			'logo_type'                                         => array(
+				'title'             => esc_html__( 'Logo type', 'groovy-menu' ),
+				'type'              => 'logoType',
+				'default'           => 'text',
+				'image_description' => sprintf(
+					esc_html__( 'Upload and manage the Default Logo, Alternative Logo, and device-specific logos in %s.', 'groovy-menu' ),
+					$global_logo_settings_link
+				),
+				'options'           => array(
 					'img'  => 'image',
 					'text' => 'text',
 					'no'   => 'no',
+				),
+			),
+			'use_alt_logo_on_selected_item_state'               => array(
+				'title'       => esc_html__( 'Switch logo to alternative on selected item state', 'groovy-menu' ),
+				'description' => sprintf(
+					esc_html__( 'Uses the Alternative Logo from %1$s while a top-level menu item with "Use selected item state" enabled in Appearance > Menus is active.', 'groovy-menu' ),
+					$global_logo_settings_link
+				),
+				'type'        => 'checkbox',
+				'default'     => false,
+				'condition'   => array(
+					array( 'logo_type', '==', 'img' ),
+					array( 'header.style', 'in', array( '1' ) ),
 				),
 			),
 			'logo_margin_start'                                     => array(
@@ -1249,6 +1273,23 @@ return array(
 				'type'        => 'checkbox',
 				'default'     => false,
 				'description' => '',
+				'condition'   => array( 'toolbar_menu_enable', '==', true ),
+			),
+			'toolbar_menu_top_show_caret'                           => array(
+				'title'     => esc_html__( 'Show caret at the top level', 'groovy-menu' ),
+				'type'      => 'checkbox',
+				'default'   => false,
+				'condition' => array( 'toolbar_menu_enable', '==', true ),
+			),
+			'toolbar_menu_show_submenu'                             => array(
+				'title'       => esc_html__( 'Show submenu', 'groovy-menu' ),
+				'description' => esc_html__( 'Select behavior of opening the submenu.', 'groovy-menu' ),
+				'type'        => 'select',
+				'options'     => array(
+					'hover' => esc_html__( 'on hover', 'groovy-menu' ),
+					'click' => esc_html__( 'on click', 'groovy-menu' ),
+				),
+				'default'     => 'hover',
 				'condition'   => array( 'toolbar_menu_enable', '==', true ),
 			),
 			'toolbar_menu_appearance_style'                         => array(
@@ -1755,6 +1796,20 @@ return array(
 					array( 'minimalistic_menu_fullscreen_as_megamenu', '==', 'false' ),
 				),
 			),
+			'minimalistic_menu_alignment'                           => array(
+				'title'       => esc_html__( 'Menu list alignment', 'groovy-menu' ),
+				'description' => '',
+				'type'        => 'select',
+				'options'     => array(
+					'top'    => esc_html__( 'Top', 'groovy-menu' ),
+					'center' => esc_html__( 'Center', 'groovy-menu' ),
+				),
+				'default'     => 'center',
+				'condition'   => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_fullscreen_as_megamenu', '==', 'false' ),
+				),
+			),
 			'minimalistic_menu_max_height'                          => array(
 				'title'       => esc_html__( 'Full height sidebar menu', 'groovy-menu' ),
 				'description' => esc_html__( 'Occupy maximum screen height. If disabled, then the slide will not overlap the top block.', 'groovy-menu' ),
@@ -1942,6 +1997,87 @@ return array(
 			'minimalistic_menu_button_show_text_end'                => array(
 				'type'      => 'inlineEnd',
 				'condition' => array( 'header.style', '==', '2' ),
+			),
+			'minimalistic_menu_show_close_button'                   => array(
+				'title'       => esc_html__( 'Show close menu button on Drawer', 'groovy-menu' ),
+				'description' => '',
+				'type'        => 'checkbox',
+				'default'     => false,
+				'condition'   => array( 'header.style', 'in', array( '2' ) ),
+			),
+			'minimalistic_menu_close_button_position'               => array(
+				'title'       => esc_html__( 'Close menu button position', 'groovy-menu' ),
+				'description' => '',
+				'type'        => 'select',
+				'options'     => array(
+					'flex-start' => esc_html__( 'flex-start', 'groovy-menu' ),
+					'center'     => esc_html__( 'center', 'groovy-menu' ),
+					'flex-end'   => esc_html__( 'flex-end', 'groovy-menu' ),
+				),
+				'default'     => 'flex-end',
+				'condition'   => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'minimalistic_menu_close_button_start'                  => array(
+				'title'     => esc_html__( 'Close menu button padding', 'groovy-menu' ),
+				'type'      => 'inlineStart',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'minimalistic_menu_close_button_top'                    => array(
+				'title'     => esc_html__( 'Top', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 10,
+				'unit'      => 'px',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'minimalistic_menu_close_button_right'                  => array(
+				'title'     => esc_html__( 'Right', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 53,
+				'unit'      => 'px',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'minimalistic_menu_close_button_bottom'                 => array(
+				'title'     => esc_html__( 'Bottom', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 0,
+				'unit'      => 'px',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'minimalistic_menu_close_button_left'                   => array(
+				'title'     => esc_html__( 'Left', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 53,
+				'unit'      => 'px',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'minimalistic_menu_close_button_end'                    => array(
+				'type'      => 'inlineEnd',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
 			),
 			'minimalistic_menu_show_only_hamburger'                 => array(
 				'title'       => esc_html__( 'Show hamburger menu only', 'groovy-menu' ),
@@ -2478,21 +2614,48 @@ return array(
 				'default' => 'rgba(255,255,255,1)',
 				'alpha'   => true,
 			),
-			'background_color_change_on_submenu_opened'    => array(
-				'title'     => esc_html__( 'Change Top level menu background color when submenu(s) are opened', 'groovy-menu' ),
-				'type'      => 'checkbox',
-				'default'   => false,
-				'condition' => array( 'header.style', 'in', array( '1' ) ),
+			'background_color_change_on_submenu_opened'        => array(
+				'title'       => esc_html__( 'Change top level menu background when a submenu is opened', 'groovy-menu' ),
+				'description' => esc_html__( 'Enable this option to set a different top level menu background color while a submenu is opened.', 'groovy-menu' ),
+				'type'        => 'checkbox',
+				'default'     => false,
+				'condition'   => array( 'header.style', 'in', array( '1' ) ),
 			),
-			'background_color_change'                      => array(
-				'title'     => esc_html__( 'Top level menu background color when submenu(s) are opened', 'groovy-menu' ),
-				'type'      => 'colorpicker',
-				'default'   => 'rgba(255, 255, 255, 1)',
-				'alpha'     => true,
+			'background_color_change'                          => array(
+				'title'       => esc_html__( 'Top level menu background when a submenu is opened', 'groovy-menu' ),
+				'description' => esc_html__( 'Set the top level menu background color used while a submenu is opened.', 'groovy-menu' ),
+				'type'        => 'colorpicker',
+				'default'     => 'rgba(255, 255, 255, 1)',
+				'alpha'       => true,
 				'condition' => array(
 					array( 'header.style', 'in', array( '1' ) ),
 					array( 'background_color_change_on_submenu_opened', '==', true ),
 				)
+			),
+			'opened_submenu_background_scope'                  => array(
+				'title'       => esc_html__( 'Opened submenu background scope', 'groovy-menu' ),
+				'description' => esc_html__( 'Choose whether opened submenu colors apply to every opened submenu or only to menu items with "Use selected item state" enabled in Appearance > Menus.', 'groovy-menu' ),
+				'type'        => 'select',
+				'options'     => array(
+					'any'           => esc_html__( 'Any opened submenu', 'groovy-menu' ),
+					'selected-item' => esc_html__( 'Selected menu item only', 'groovy-menu' ),
+				),
+				'default'     => 'any',
+				'condition'   => array(
+					array( 'header.style', 'in', array( '1' ) ),
+					array( 'background_color_change_on_submenu_opened', '==', true ),
+				)
+			),
+			'selected_item_state_trigger'                      => array(
+				'title'       => esc_html__( 'Selected item state trigger', 'groovy-menu' ),
+				'description' => esc_html__( 'Choose when the selected menu item state becomes active.', 'groovy-menu' ),
+				'type'        => 'select',
+				'options'     => array(
+					'opened' => esc_html__( 'When item is opened', 'groovy-menu' ),
+					'hover'  => esc_html__( 'On hover', 'groovy-menu' ),
+				),
+				'default'     => 'opened',
+				'condition'   => array( 'header.style', 'in', array( '1' ) ),
 			),
 			'background_image'                             => array(
 				'title'            => esc_html__( 'Top level menu background Image', 'groovy-menu' ),
@@ -2585,7 +2748,7 @@ return array(
 				'title'     => esc_html__( 'Top level hover line thickness', 'groovy-menu' ),
 				'type'      => 'number',
 				'range'     => array( 1, 20 ),
-				'default'   => 3,
+				'default'   => 2,
 				'unit'      => 'px',
 				'condition' => array(
 					array( 'header.style', 'in', array( '1' ) ),
@@ -2935,6 +3098,16 @@ return array(
 			'logo_txt_end'                                 => array(
 				'type' => 'inlineEnd'
 			),
+			'toolbar_menu_text_font'                       => array(
+				'title'       => esc_html__( 'Additional menu', 'groovy-menu' ) . ': ' . esc_html__( 'Google font family', 'groovy-menu' ),
+				'description' => esc_html__( 'Choose preferred Google font family for additional menu.', 'groovy-menu' ),
+				'type'        => 'select',
+				'options'     => array(
+					'none' => 'Inherit'
+				),
+				'default'     => 'none',
+				'condition'   => array( 'toolbar_menu_enable', '==', true ),
+			),
 			'toolbar_menu_text_start'                      => array(
 				'title'     => esc_html__( 'Additional menu items text', 'groovy-menu' ),
 				'type'      => 'inlineStart',
@@ -2953,7 +3126,7 @@ return array(
 				'default'   => 'none',
 				'condition' => array( 'toolbar_menu_enable', '==', true ),
 			),
-			'toolbar_menu_text_weight'                     => array(
+			'toolbar_menu_txt_weight'                     => array(
 				'title'     => esc_html__( 'Font variant', 'groovy-menu' ),
 				'type'      => 'select',
 				'options'   => array(
@@ -2962,7 +3135,7 @@ return array(
 				'default'   => 'none',
 				'condition' => array( 'toolbar_menu_enable', '==', true ),
 			),
-			'toolbar_menu_text_subset'                     => array(
+			'toolbar_menu_txt_subset'                     => array(
 				'title'     => esc_html__( 'Subset', 'groovy-menu' ),
 				'type'      => 'select',
 				'options'   => array(
@@ -3349,6 +3522,99 @@ return array(
 			'hamburger_icon_border_end'                    => array(
 				'type' => 'inlineEnd'
 			),
+			'hamburger_close_icon_start'                   => array(
+				'title'     => esc_html__( 'Close hamburger on drawer icon', 'groovy-menu' ),
+				'type'      => 'inlineStart',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_size'                    => array(
+				'title'     => esc_html__( 'size', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( 10, 50 ),
+				'default'   => 24,
+				'unit'      => 'px',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_padding'                 => array(
+				'title'     => esc_html__( 'padding area', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( 0, 20 ),
+				'default'   => 0,
+				'unit'      => 'px',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_bg_color'                => array(
+				'title'     => esc_html__( 'background color', 'groovy-menu' ),
+				'type'      => 'colorpicker',
+				'default'   => 'rgba(0,0,0,0)',
+				'alpha'     => true,
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_color'                   => array(
+				'title'     => esc_html__( 'color', 'groovy-menu' ),
+				'type'      => 'colorpicker',
+				'default'   => 'rgba(104,104,104,1)',
+				'alpha'     => true,
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_end'                     => array(
+				'type'      => 'inlineEnd',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_border_start'            => array(
+				'title'     => esc_html__( 'Close hamburger on drawer icon border', 'groovy-menu' ),
+				'type'      => 'inlineStart',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_border_width'            => array(
+				'title'     => esc_html__( 'width', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( 0, 5 ),
+				'default'   => 0,
+				'unit'      => 'px',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_border_color'            => array(
+				'title'     => esc_html__( 'color', 'groovy-menu' ),
+				'type'      => 'colorpicker',
+				'default'   => 'rgba(0,0,0,0)',
+				'alpha'     => true,
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
+			'hamburger_close_icon_border_end'              => array(
+				'type'      => 'inlineEnd',
+				'condition' => array(
+					array( 'header.style', 'in', array( '2' ) ),
+					array( 'minimalistic_menu_show_close_button', '==', true ),
+				),
+			),
 			'hamburger_icon_mobile_start'                  => array(
 				'title' => esc_html__( 'Side icon mobile', 'groovy-menu' ),
 				'type'  => 'inlineStart'
@@ -3456,9 +3722,9 @@ return array(
 				'type' => 'inlineEnd'
 			),
 			'hamburger_icon_mobile_fullwidth_start'        => array(
-				'title'     => esc_html__( 'Side icon mobile fullwidth', 'groovy-menu' ),
+				'title'     => esc_html__( 'Close icon on mobile drawer', 'groovy-menu' ),
 				'type'      => 'inlineStart',
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_size'         => array(
 				'title'     => esc_html__( 'size', 'groovy-menu' ),
@@ -3466,7 +3732,7 @@ return array(
 				'range'     => array( 10, 50 ),
 				'default'   => 24,
 				'unit'      => 'px',
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_padding'      => array(
 				'title'     => esc_html__( 'padding area', 'groovy-menu' ),
@@ -3474,30 +3740,30 @@ return array(
 				'range'     => array( 0, 20 ),
 				'default'   => 0,
 				'unit'      => 'px',
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_bg_color'     => array(
 				'title'     => esc_html__( 'background color', 'groovy-menu' ),
 				'type'      => 'colorpicker',
 				'default'   => 'rgba(0,0,0,0)',
 				'alpha'     => true,
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_color'        => array(
 				'title'     => esc_html__( 'color', 'groovy-menu' ),
 				'type'      => 'colorpicker',
 				'default'   => 'rgba(104,104,104,1)',
 				'alpha'     => true,
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_end'          => array(
 				'type'      => 'inlineEnd',
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_border_start' => array(
-				'title'     => esc_html__( 'Side icon mobile fullwidth border', 'groovy-menu' ),
+				'title'     => esc_html__( 'Close icon on mobile drawer border', 'groovy-menu' ),
 				'type'      => 'inlineStart',
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_border_width' => array(
 				'title'     => esc_html__( 'width', 'groovy-menu' ),
@@ -3505,18 +3771,18 @@ return array(
 				'range'     => array( 0, 5 ),
 				'default'   => 0,
 				'unit'      => 'px',
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_border_color' => array(
 				'title'     => esc_html__( 'color', 'groovy-menu' ),
 				'type'      => 'colorpicker',
 				'default'   => 'rgba(0,0,0,0)',
 				'alpha'     => true,
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'hamburger_icon_mobile_fullwidth_border_end'   => array(
 				'type'      => 'inlineEnd',
-				'condition' => array( 'mobile_offcanvas_fullwidth', '==', true ),
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
 			),
 			'woo_cart_group'                               => array(
 				'type'      => 'group',
@@ -3926,7 +4192,7 @@ return array(
 				'title'       => esc_html__( 'Allow float', 'groovy-menu' ),
 				'description' => '',
 				'type'        => 'checkbox',
-				'default'     => true,
+				'default'     => false,
 				'condition'   => array( 'mobile_independent_css_hamburger', '==', true ),
 			),
 			'mobile_independent_css_hamburger_height'   => array(
@@ -4005,6 +4271,76 @@ return array(
 				'type'        => 'checkbox',
 				'default'     => false,
 				'description' => esc_html__( 'Prevent automatically closing of the mobile menu on tap outside the drawer area', 'groovy-menu' ),
+			),
+			'mobile_menu_show_close_button'             => array(
+				'title'       => esc_html__( 'Show close menu button on Drawer', 'groovy-menu' ),
+				'description' => '',
+				'type'        => 'checkbox',
+				'default'     => true,
+			),
+			'mobile_menu_close_button_position'         => array(
+				'title'       => esc_html__( 'Close menu button position', 'groovy-menu' ),
+				'description' => '',
+				'type'        => 'select',
+				'options'     => array(
+					'flex-start' => esc_html__( 'flex-start', 'groovy-menu' ),
+					'center'     => esc_html__( 'center', 'groovy-menu' ),
+					'flex-end'   => esc_html__( 'flex-end', 'groovy-menu' ),
+				),
+				'default'     => 'flex-end',
+				'condition'   => array( 'mobile_menu_show_close_button', '==', true ),
+			),
+			'mobile_menu_close_button_start'            => array(
+				'title'     => esc_html__( 'Close menu button padding', 'groovy-menu' ),
+				'type'      => 'inlineStart',
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
+			),
+			'mobile_menu_close_button_top'              => array(
+				'title'     => esc_html__( 'Top', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 12,
+				'unit'      => 'px',
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
+			),
+			'mobile_menu_close_button_right'            => array(
+				'title'     => esc_html__( 'Right', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 0,
+				'unit'      => 'px',
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
+			),
+			'mobile_menu_close_button_bottom'           => array(
+				'title'     => esc_html__( 'Bottom', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 12,
+				'unit'      => 'px',
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
+			),
+			'mobile_menu_close_button_left'             => array(
+				'title'     => esc_html__( 'Left', 'groovy-menu' ),
+				'type'      => 'number',
+				'range'     => array( - 1000, 1000 ),
+				'default'   => 0,
+				'unit'      => 'px',
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
+			),
+			'mobile_menu_close_button_end'              => array(
+				'type'      => 'inlineEnd',
+				'condition' => array( 'mobile_menu_show_close_button', '==', true ),
+			),
+			'mobile_menu_line_position'                 => array(
+				'title'   => esc_html__( 'Menu items horizontal Align', 'groovy-menu' ),
+				'type'    => 'select',
+				'options' => array(
+					'default' => esc_html__( 'Default', 'groovy-menu' ),
+					'left'    => esc_html__( 'Align left', 'groovy-menu' ),
+					'center'  => esc_html__( 'Align center', 'groovy-menu' ),
+					'right'   => esc_html__( 'Align right', 'groovy-menu' ),
+				),
+				'default' => 'default',
 			),
 			'mobile_logo_position'                      => array(
 				'title'   => esc_html__( 'Logo Align', 'groovy-menu' ),
@@ -4183,12 +4519,12 @@ return array(
 				'description' => esc_html__( 'You can change switch to mobile breakpoint using this option. (default:1023px).', 'groovy-menu' ),
 				'type'        => 'number',
 				'default'     => '1023',
-				'range'       => array( 0, 2000 ),
+				'range'       => array( 0, 9000 ),
 				'unit'        => 'px',
 			),
 			'mobile_offcanvas_fullwidth'                => array(
 				'title'       => esc_html__( 'Fullwidth mobile navigation drawer', 'groovy-menu' ),
-				'description' => esc_html__( 'You can change the icon color in the [Styles] - [Side Icon] section.', 'groovy-menu' ) . ' ' . esc_html__( 'See [Side icon mobile fullwidth]', 'groovy-menu' ),
+				'description' => esc_html__( 'You can change the icon color in the [Styles] - [Side Icon] section.', 'groovy-menu' ) . ' ' . esc_html__( 'See [Close icon on mobile drawer]', 'groovy-menu' ),
 				'type'        => 'checkbox',
 				'default'     => false,
 			),

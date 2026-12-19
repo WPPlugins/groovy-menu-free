@@ -208,6 +208,15 @@ function groovyMenu( $args = array() ) {
 	}
 
 	$header_style = intval( $groovyMenuSettings['header']['style'] );
+	$selected_item_state_enabled = 1 === $header_style && (
+		( ! empty( $groovyMenuSettings['useAltLogoOnSelectedItemState'] ) && $groovyMenuSettings['useAltLogoOnSelectedItemState'] ) ||
+		( ! empty( $groovyMenuSettings['openedSubmenuBackgroundScope'] ) && 'selected-item' === $groovyMenuSettings['openedSubmenuBackgroundScope'] )
+	);
+	$selected_item_state_trigger = empty( $groovyMenuSettings['selectedItemStateTrigger'] ) ? 'opened' : $groovyMenuSettings['selectedItemStateTrigger'];
+	if ( ! in_array( $selected_item_state_trigger, array( 'opened', 'hover' ), true ) ) {
+		$selected_item_state_trigger = 'opened';
+	}
+	$selected_item_state_attrs = $selected_item_state_enabled ? ' data-gm-selected-item-state-trigger="' . esc_attr( $selected_item_state_trigger ) . '"' : '';
 
 	if ( class_exists( 'GroovyMenuActions' ) ) {
 		// Do custom shortcodes from preset.
@@ -225,33 +234,38 @@ function groovyMenu( $args = array() ) {
 	}
 
 
+	if ( method_exists( 'GroovyMenuUtils', 'enquare_styles_recompile' ) ) {
+		GroovyMenuUtils::enquare_styles_recompile( $compiled_css, $groovyMenuSettings['version'] );
+	}
+
+
 	/**
 	 * Google Font link building
 	 */
 
-	if ( ! empty( $groovyMenuSettings['googleFont'] ) && $groovyMenuSettings['googleFont'] !== 'none' ) {
+	if ( ! empty( $groovyMenuSettings['googleFont'] ) && 'none' !== $groovyMenuSettings['googleFont'] ) {
 
 		$common_font_family   = rawurlencode( $groovyMenuSettings['googleFont'] );
 		$common_font_variants = [];
 		$common_font_subsets  = [];
 
-		if ( ! empty( $groovyMenuSettings['itemTextWeight'] ) && $groovyMenuSettings['itemTextWeight'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['itemTextWeight'] ) && 'none' !== $groovyMenuSettings['itemTextWeight'] ) {
 			array_push( $common_font_variants, $groovyMenuSettings['itemTextWeight'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['mobileItemTextWeight'] ) && $groovyMenuSettings['mobileItemTextWeight'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['mobileItemTextWeight'] ) && 'none' !== $groovyMenuSettings['mobileItemTextWeight'] ) {
 			array_push( $common_font_variants, $groovyMenuSettings['mobileItemTextWeight'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['mobileSubitemTextWeight'] ) && $groovyMenuSettings['mobileSubitemTextWeight'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['mobileSubitemTextWeight'] ) && 'none' !== $groovyMenuSettings['mobileSubitemTextWeight'] ) {
 			array_push( $common_font_variants, $groovyMenuSettings['mobileSubitemTextWeight'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['subLevelItemTextWeight'] ) && $groovyMenuSettings['subLevelItemTextWeight'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['subLevelItemTextWeight'] ) && 'none' !== $groovyMenuSettings['subLevelItemTextWeight'] ) {
 			array_push( $common_font_variants, $groovyMenuSettings['subLevelItemTextWeight'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['megamenuTitleTextWeight'] ) && $groovyMenuSettings['megamenuTitleTextWeight'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['megamenuTitleTextWeight'] ) && 'none' !== $groovyMenuSettings['megamenuTitleTextWeight'] ) {
 			array_push( $common_font_variants, $groovyMenuSettings['megamenuTitleTextWeight'] );
 		}
 
@@ -260,15 +274,15 @@ function groovyMenu( $args = array() ) {
 			$common_font_family         = $common_font_family . ':' . implode( ',', $uniq_common_fonts_variants );
 		}
 
-		if ( ! empty( $groovyMenuSettings['itemTextSubset'] ) && $groovyMenuSettings['itemTextSubset'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['itemTextSubset'] ) && 'none' !== $groovyMenuSettings['itemTextSubset'] ) {
 			array_push( $common_font_subsets, $groovyMenuSettings['itemTextSubset'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['subLevelItemTextSubset'] ) && $groovyMenuSettings['subLevelItemTextSubset'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['subLevelItemTextSubset'] ) && 'none' !== $groovyMenuSettings['subLevelItemTextSubset'] ) {
 			array_push( $common_font_subsets, $groovyMenuSettings['subLevelItemTextSubset'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['megamenuTitleTextSubset'] ) && $groovyMenuSettings['megamenuTitleTextSubset'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['megamenuTitleTextSubset'] ) && 'none' !== $groovyMenuSettings['megamenuTitleTextSubset'] ) {
 			array_push( $common_font_subsets, $groovyMenuSettings['megamenuTitleTextSubset'] );
 		}
 
@@ -280,17 +294,17 @@ function groovyMenu( $args = array() ) {
 		$output_html .= groovy_menu_add_gfonts_fontface( $preset_id, 'google_font', $common_font_family, ( ! $args['gm_echo'] ) );
 	}
 
-	if ( ! empty( $groovyMenuSettings['logoTxtFont'] ) && $groovyMenuSettings['logoTxtFont'] !== 'none' ) {
+	if ( ! empty( $groovyMenuSettings['logoTxtFont'] ) && 'none' !== $groovyMenuSettings['logoTxtFont'] && 'text' === $groovyMenuSettings['logoType'] ) {
 
 		$logo_font_family   = rawurlencode( $groovyMenuSettings['logoTxtFont'] );
 		$logo_font_variants = [];
 		$logo_font_subsets  = [];
 
-		if ( ! empty( $groovyMenuSettings['logoTxtWeight'] ) && $groovyMenuSettings['logoTxtWeight'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['logoTxtWeight'] ) && 'none' !== $groovyMenuSettings['logoTxtWeight'] ) {
 			array_push( $logo_font_variants, $groovyMenuSettings['logoTxtWeight'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['stickyLogoTxtWeight'] ) && $groovyMenuSettings['stickyLogoTxtWeight'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['stickyLogoTxtWeight'] ) && 'none' !== $groovyMenuSettings['stickyLogoTxtWeight'] ) {
 			array_push( $logo_font_variants, $groovyMenuSettings['stickyLogoTxtWeight'] );
 		}
 
@@ -299,11 +313,11 @@ function groovyMenu( $args = array() ) {
 			$logo_font_family         = $logo_font_family . ':' . implode( ',', $uniq_logo_fonts_variants );
 		}
 
-		if ( ! empty( $groovyMenuSettings['logoTxtSubset'] ) && $groovyMenuSettings['logoTxtSubset'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['logoTxtSubset'] ) && 'none' !== $groovyMenuSettings['logoTxtSubset'] ) {
 			array_push( $logo_font_subsets, $groovyMenuSettings['logoTxtSubset'] );
 		}
 
-		if ( ! empty( $groovyMenuSettings['stickyLogoTxtSubset'] ) && $groovyMenuSettings['stickyLogoTxtSubset'] !== 'none' ) {
+		if ( ! empty( $groovyMenuSettings['stickyLogoTxtSubset'] ) && 'none' !== $groovyMenuSettings['stickyLogoTxtSubset'] ) {
 			array_push( $logo_font_subsets, $groovyMenuSettings['stickyLogoTxtSubset'] );
 		}
 
@@ -313,6 +327,34 @@ function groovyMenu( $args = array() ) {
 		}
 
 		$output_html .= groovy_menu_add_gfonts_fontface( $preset_id, 'logo_txt_font', $logo_font_family, ( ! $args['gm_echo'] ) );
+	}
+
+
+	if ( ! empty( $groovyMenuSettings['toolbarMenuTextFont'] ) && 'none' !== $groovyMenuSettings['toolbarMenuTextFont'] && $groovyMenuSettings['toolbarMenuEnable'] ) {
+
+		$toolbar_menu_font_family   = rawurlencode( $groovyMenuSettings['toolbarMenuTextFont'] );
+		$toolbar_menu_font_variants = [];
+		$toolbar_menu_font_subsets  = [];
+
+		if ( ! empty( $groovyMenuSettings['toolbarMenuTextWeight'] ) && 'none' !== $groovyMenuSettings['toolbarMenuTextWeight'] ) {
+			array_push( $toolbar_menu_font_variants, $groovyMenuSettings['toolbarMenuTextWeight'] );
+		}
+
+		if ( ! empty( $toolbar_menu_font_variants ) ) {
+			$uniq_toolbar_menu_fonts_variants = array_unique( $toolbar_menu_font_variants );
+			$toolbar_menu_font_family         = $toolbar_menu_font_family . ':' . implode( ',', $uniq_toolbar_menu_fonts_variants );
+		}
+
+		if ( ! empty( $groovyMenuSettings['toolbarMenuTextSubset'] ) && 'none' !== $groovyMenuSettings['toolbarMenuTextSubset'] ) {
+			array_push( $toolbar_menu_font_subsets, $groovyMenuSettings['toolbarMenuTextSubset'] );
+		}
+
+		if ( ! empty( $toolbar_menu_font_variants ) && ! empty( $toolbar_menu_font_subsets ) ) {
+			$uniq_toolbar_menu_fonts_subsets = array_unique( $toolbar_menu_font_subsets );
+			$toolbar_menu_font_family        = $toolbar_menu_font_family . '&subset=' . implode( ',', $uniq_toolbar_menu_fonts_subsets );
+		}
+
+		$output_html .= groovy_menu_add_gfonts_fontface( $preset_id, 'toolbar_menu_txt_font', $toolbar_menu_font_family, ( ! $args['gm_echo'] ) );
 	}
 
 	$uniqid = empty( $groovyMenuSettings['gm-uniqid'][ $args['gm_preset_id'] ] ) ? 'gm-' . uniqid() : $groovyMenuSettings['gm-uniqid'][ $args['gm_preset_id'] ];
@@ -378,9 +420,10 @@ function groovyMenu( $args = array() ) {
 	do_action( 'gm_before_main_header' );
 	$output_html .= ob_get_clean();
 
+	$output_html .= groovy_menu_selected_item_state_inline_css( $groovyMenuSettings, $uniqid );
 	$output_html .= '
 	<' . esc_html( $wrapper_tag ) . ' class="gm-navbar gm-preset-id-' . esc_attr( $preset_id ) . esc_attr( $additional_html_class ) . '"
-	        id="' . esc_attr( $uniqid ) . '" data-version="' . esc_attr( GROOVY_MENU_VERSION ) . '">
+	        id="' . esc_attr( $uniqid ) . '" data-version="' . esc_attr( GROOVY_MENU_VERSION ) . '"' . $selected_item_state_attrs . '>
 		<div class="gm-wrapper">';
 
 	if ( 'true' === $groovyMenuSettings['header']['toolbar'] ) {
@@ -594,6 +637,11 @@ function groovyMenu( $args = array() ) {
 
 		$logo_arr['default'] = $styles->getGlobal( 'logo', 'logo_default' );
 		$logo_arr['mobile']  = $styles->getGlobal( 'logo', 'logo_mobile' ) ? : $logo_arr['default'];
+		if ( 1 === $header_style && ! empty( $groovyMenuSettings['useAltLogoOnSelectedItemState'] ) ) {
+			$logo_arr['alt'] = $styles->getGlobal( 'logo', 'logo_alt' ) ?: $logo_arr['default'];
+			$logo_arr['sticky'] = $logo_arr['default'];
+			$logo_arr['sticky-alt'] = $logo_arr['alt'];
+		}
 
 		foreach ( $logo_arr as $key => $attach_id ) {
 			if ( ! $attach_id ) {
@@ -841,7 +889,7 @@ function groovyMenu( $args = array() ) {
 	}
 
 
-	if ( ( $groovyMenuSettings['mobileIndependentCssHamburger'] && $groovyMenuSettings['mobileIndependentCssHamburgerFloat'] && 2 !== $header_style ) || $groovyMenuSettings['mobileCustomHamburger'] ) {
+	if ( $groovyMenuSettings['mobileCustomHamburger'] ) {
 
 
 		if ( $groovyMenuSettings['mobileCustomHamburger'] ) {
@@ -878,7 +926,7 @@ function groovyMenu( $args = array() ) {
 
 			$output_html .= '<div class="gm-menu-btn gm-burger hamburger">' . $menu_button_text_full . '<div class="hamburger-box"><div class="hamburger-inner"></div></div></div>';
 
-		} elseif ( $groovyMenuSettings['mobileIndependentCssHamburger'] && ! $groovyMenuSettings['mobileIndependentCssHamburgerFloat'] && 2 !== $header_style ) {
+		} elseif ( 2 !== $header_style && $groovyMenuSettings['mobileIndependentCssHamburger'] ) {
 
 			$output_html .= '<div class="gm-menu-btn gm-burger hamburger">' . $menu_button_text_full . '<div class="hamburger-box"><div class="hamburger-inner"></div></div></div>';
 
@@ -922,13 +970,35 @@ function groovyMenu( $args = array() ) {
 
 	$output_html .= '<div class="gm-main-menu-wrapper">';
 
-	if ( 2 === $header_style && $groovyMenuSettings['minimalisticMenuFullscreen'] ) {
+	if ( 2 === $header_style && $groovyMenuSettings['minimalisticMenuFullscreen'] && ! $groovyMenuSettings['minimalisticMenuShowCloseButton'] ) {
 		$output_html .= '<span class="gm-fullscreen-close" aria-label="close"><svg height="32" width="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
     <path fill-rule="evenodd" d="M 16 32 C 7.16 32 0 24.84 0 16 C 0 7.16 7.16 0 16 0 C 24.84 0 32 7.16 32 16 C 32 24.84 24.84 32 16 32 Z M 16 2 C 8.27 2 2 8.27 2 16 C 2 23.73 8.27 30 16 30 C 23.73 30 30 23.73 30 16 C 30 8.27 23.73 2 16 2 Z M 17.35 16 C 17.35 16 20.71 19.37 20.71 19.37 C 21.09 19.74 21.09 20.34 20.71 20.71 C 20.34 21.09 19.74 21.09 19.37 20.71 C 19.37 20.71 16 17.35 16 17.35 C 16 17.35 12.63 20.71 12.63 20.71 C 12.26 21.09 11.66 21.09 11.29 20.71 C 10.91 20.34 10.91 19.74 11.29 19.37 C 11.29 19.37 14.65 16 14.65 16 C 14.65 16 11.29 12.63 11.29 12.63 C 10.91 12.26 10.91 11.66 11.29 11.29 C 11.66 10.91 12.26 10.91 12.63 11.29 C 12.63 11.29 16 14.65 16 14.65 C 16 14.65 19.37 11.29 19.37 11.29 C 19.74 10.91 20.34 10.91 20.71 11.29 C 21.09 11.66 21.09 12.26 20.71 12.63 C 20.71 12.63 17.35 16 17.35 16 Z" />
 </svg></span>';
 	}
 
+	if ( 2 === $header_style && $groovyMenuSettings['minimalisticMenuShowCloseButton'] ) {
+		$output_html .= '<div class="gm-menu-btn-close-drawer">';
+		if ( $groovyMenuSettings['minimalisticCssHamburger'] ) {
+
+			$output_html .= '<div class="hamburger is-active ' . $groovyMenuSettings['minimalisticCssHamburgerType'] . '"><div class="hamburger-box"><div class="hamburger-inner"></div></div></div>';
+
+		} else {
+			$output_html .= '<span class="gm-menu-btn">';
+			$output_html .= '	<span class="gm-menu-btn__inner">';
+
+			$menu_icon = 'fa fa-bars';
+			if ( ! empty( $styles->getGlobal( 'misc_icons', 'close_icon' ) ) ) {
+				$menu_icon = $styles->getGlobal( 'misc_icons', 'close_icon' );
+			}
+			$output_html .= '	<i class="' . esc_attr( $menu_icon ) . '"></i>';
+			$output_html .= '	</span>';
+			$output_html .= '</span>';
+		}
+		$output_html .= '</div>';
+	}
+
 	$output_html .= '<nav id="gm-main-menu">';
+
 
 	ob_start();
 	/**
@@ -1069,7 +1139,16 @@ function groovyMenu( $args = array() ) {
 		$output_html .= $gm_main_menu_actions_button_last;
 
 		$output_html .= '</div>';
+
+	} elseif ( ! empty( $gm_main_menu_actions_button_first ) || ! empty( $gm_main_menu_actions_button_last ) ) {
+
+		$output_html .= '<div class="gm-actions">';
+		$output_html .= $gm_main_menu_actions_button_first;
+		$output_html .= $gm_main_menu_actions_button_last;
+		$output_html .= '</div>';
+
 	}
+
 	$output_html .= '</div>
 				</div>
 			</div>
@@ -1090,25 +1169,34 @@ function groovyMenu( $args = array() ) {
 		if ( 'slider' === $styles->get( 'mobile', 'mobile_submenu_style' ) ) {
 			$output_html .= ' gm-mobile-submenu-style-slider';
 		}
-		$output_html .= '">';
 
-		if ( $groovyMenuSettings['mobileIndependentCssHamburger'] && $groovyMenuSettings['mobileIndependentCssHamburgerFloat'] && 2 !== $header_style && ! $groovyMenuSettings['mobileCustomHamburger'] ) {
-			$output_html .= '<div class="gm-burger hamburger"><div class="hamburger-box"><div class="hamburger-inner"></div></div></div>';
-		}
+		$output_html .= '">';
 
 		$output_html .= '<div class="gm-grid-container d-flex flex-column h-100">';
 
-		if ( $groovyMenuSettings['mobileOffcanvasFullwidth'] && ! ( $groovyMenuSettings['mobileIndependentCssHamburger'] && $groovyMenuSettings['mobileIndependentCssHamburgerFloat'] ) ) {
-			$output_html .= '
-			<div class="gm-menu-btn gm-hamburger-close" aria-label="close">
-				<div class="gm-menu-btn__inner">';
-			$menu_icon   = 'fa fa-times';
-			if ( ! empty( $styles->getGlobal( 'misc_icons', 'close_icon' ) ) ) {
-				$menu_icon = $styles->getGlobal( 'misc_icons', 'close_icon' );
+		if ( $groovyMenuSettings['mobileMenuShowCloseButton'] ) {
+			$output_html .= '<div class="gm-menu-btn-close-mobile-drawer gm-hamburger-close" aria-label="close">';
+
+			if ( ( 2 === $header_style && $groovyMenuSettings['minimalisticCssHamburger'] ) || ( $groovyMenuSettings['mobileIndependentCssHamburger'] && 2 !== $header_style ) ) {
+
+				$hamburgerType = ( 2 === $header_style ) ? $groovyMenuSettings['minimalisticCssHamburgerType'] : $groovyMenuSettings['mobileIndependentCssHamburgerType'];
+
+				$output_html .= '<div class="hamburger is-active ' . esc_attr( $hamburgerType ) . '"><div class="hamburger-box"><div class="hamburger-inner"></div></div></div>';
+
+			} else {
+				$output_html .= '<span class="gm-menu-btn">';
+				$output_html .= '	<span class="gm-menu-btn__inner">';
+
+				$menu_icon = 'fa fa-bars';
+				if ( ! empty( $styles->getGlobal( 'misc_icons', 'close_icon' ) ) ) {
+					$menu_icon = $styles->getGlobal( 'misc_icons', 'close_icon' );
+				}
+				$output_html .= '	<i class="' . esc_attr( $menu_icon ) . '"></i>';
+				$output_html .= '	</span>';
+				$output_html .= '</span>';
 			}
-			$output_html .= '	<i class="' . esc_attr( $menu_icon ) . '"></i>
-				</div>
-			</div>';
+
+			$output_html .= '</div>';
 		}
 
 		ob_start();
@@ -1319,6 +1407,81 @@ function groovyMenu( $args = array() ) {
 	return '';
 }
 
+if ( ! function_exists( 'groovy_menu_selected_item_state_inline_css' ) ) {
+	/**
+	 * Build selected menu item state CSS.
+	 *
+	 * @param array  $settings Serialized preset settings.
+	 * @param string $uniqid   Current menu DOM id.
+	 *
+	 * @return string
+	 */
+	function groovy_menu_selected_item_state_inline_css( $settings, $uniqid ) {
+		if ( empty( $settings['header']['style'] ) || 1 !== intval( $settings['header']['style'] ) ) {
+			return '';
+		}
+
+		$use_logo       = ! empty( $settings['useAltLogoOnSelectedItemState'] ) && $settings['useAltLogoOnSelectedItemState'];
+		$selected_scope = ! empty( $settings['backgroundColorChangeOnSubmenuOpened'] ) && ! empty( $settings['openedSubmenuBackgroundScope'] ) && 'selected-item' === $settings['openedSubmenuBackgroundScope'];
+
+		if ( ! $use_logo && ! $selected_scope ) {
+			return '';
+		}
+
+		$mobile_width = isset( $settings['mobileWidth'] ) ? intval( $settings['mobileWidth'] ) : 1024;
+		$selector     = '#' . sanitize_html_class( $uniqid );
+		$css          = $selector . ' .gm-inner-bg,' . $selector . ' .gm-padding{transition:background-color .25s ease;}';
+
+		if ( $use_logo ) {
+			$css .= $selector . '.gm-selected-item-state-active:not(.gm-navbar-sticky-toggle) .gm-logo__img-default{display:none;}';
+			$css .= $selector . '.gm-selected-item-state-active:not(.gm-navbar-sticky-toggle) .gm-logo__img-alt{display:flex;}';
+			$css .= $selector . '.gm-selected-item-state-active.gm-navbar-sticky-toggle .gm-logo__img-sticky{display:none;}';
+			$css .= $selector . '.gm-selected-item-state-active.gm-navbar-sticky-toggle .gm-logo__img-sticky-alt{display:flex;}';
+		}
+
+		if ( $selected_scope ) {
+			if ( ! empty( $settings['backgroundColor'] ) ) {
+				$css .= $selector . '.gm-navbar-dropdown-opened:not(.gm-selected-item-state-active):not(.gm-navbar-sticky-toggle) .gm-inner-bg,';
+				$css .= $selector . '.gm-navbar-dropdown-opened:not(.gm-selected-item-state-active) .gm-padding{background-color:' . esc_attr( $settings['backgroundColor'] ) . ';}';
+			}
+			if ( ! empty( $settings['backgroundColorChange'] ) ) {
+				$css .= $selector . '.gm-selected-item-state-active:not(.gm-navbar-sticky-toggle) .gm-inner-bg,';
+				$css .= $selector . '.gm-selected-item-state-active:not(.gm-navbar-sticky-toggle) .gm-padding{background-color:' . esc_attr( $settings['backgroundColorChange'] ) . ';}';
+			}
+			if ( ! empty( $settings['stickyBackgroundColor'] ) ) {
+				$css .= $selector . '.gm-navbar-dropdown-opened:not(.gm-selected-item-state-active).gm-navbar-sticky-toggle .gm-inner-bg{background-color:' . esc_attr( $settings['stickyBackgroundColor'] ) . ';}';
+			}
+			if ( ! empty( $settings['stickyBackgroundColorChange'] ) ) {
+				$css .= $selector . '.gm-selected-item-state-active.gm-navbar-sticky-toggle .gm-inner-bg{background-color:' . esc_attr( $settings['stickyBackgroundColorChange'] ) . ';}';
+			}
+
+			$active_link_selector = '.gm-navbar-nav > li.current-menu-parent > .gm-anchor,' .
+				'.gm-navbar-nav > li.current-menu-item > .gm-anchor,' .
+				'.gm-navbar-nav > li.current-menu-ancestor.gm-open > .gm-anchor,' .
+				'.gm-navbar-nav > li.current-menu-ancestor > .gm-anchor,' .
+				'.gm-navbar-nav > li.current-page-ancestor.gm-open > .gm-anchor,' .
+				'.gm-navbar-nav > li.current-page-ancestor > .gm-anchor,' .
+				'.gm-navbar-nav > .menu-item.gm-open > .gm-anchor,' .
+				'.gm-navbar-nav > li > .gm-anchor:hover';
+
+			if ( ! empty( $settings['topLevelTextColorChange'] ) ) {
+				$css .= $selector . '.gm-selected-item-state-active:not(.gm-navbar-sticky-toggle) .gm-navbar-nav > li > .gm-anchor{color:' . esc_attr( $settings['topLevelTextColorChange'] ) . ' !important;}';
+			}
+			if ( ! empty( $settings['topLevelTextColorChangeHover'] ) ) {
+				$css .= $selector . '.gm-selected-item-state-active:not(.gm-navbar-sticky-toggle) ' . str_replace( ',', ',' . $selector . '.gm-selected-item-state-active:not(.gm-navbar-sticky-toggle) ', $active_link_selector ) . '{color:' . esc_attr( $settings['topLevelTextColorChangeHover'] ) . ' !important;}';
+			}
+			if ( ! empty( $settings['stickyTopLevelTextColorChange'] ) ) {
+				$css .= $selector . '.gm-selected-item-state-active.gm-navbar-sticky-toggle .gm-navbar-nav > li > .gm-anchor{color:' . esc_attr( $settings['stickyTopLevelTextColorChange'] ) . ' !important;}';
+			}
+			if ( ! empty( $settings['stickyTopLevelTextColorChangeHover'] ) ) {
+				$css .= $selector . '.gm-selected-item-state-active.gm-navbar-sticky-toggle ' . str_replace( ',', ',' . $selector . '.gm-selected-item-state-active.gm-navbar-sticky-toggle ', $active_link_selector ) . '{color:' . esc_attr( $settings['stickyTopLevelTextColorChangeHover'] ) . ' !important;}';
+			}
+		}
+
+		return '<style type="text/css" class="gm-selected-item-state-css">@media (min-width:' . esc_attr( $mobile_width ) . 'px){' . $css . '}</style>';
+	}
+}
+
 /**
  * Alias for function groovyMenu(). Displays a navigation menu.
  *
@@ -1337,6 +1500,28 @@ function groovyMenu( $args = array() ) {
  *
  */
 function gm_wp_nav_menu( $args = array() ) {
+	global $groovyMenuSettings;
+
+	if ( ! empty( $args['menu'] ) || ! empty( $args['gm_preset_id'] ) ) {
+		\GroovyMenu\PreStorage::get_instance()->remove_all_gm();
+	}
+
+	$defaults_args = array(
+		'menu'           => 'default',
+		'gm_preset_id'   => 'default',
+		'echo'           => false,
+		'gm_echo'        => true,
+		'gm_pre_storage' => false,
+		'depth'          => 0, // limit the depth of the nav.
+		'is_disable'     => false,
+	);
+
+	$args = shortcode_atts( $defaults_args, $args, '' );
+
+	if ( ! empty( $args['gm_preset_id'] ) ) {
+		$groovyMenuSettings['preset']['id'] = $args['gm_preset_id'];
+	}
+
 	return groovyMenu( $args );
 }
 

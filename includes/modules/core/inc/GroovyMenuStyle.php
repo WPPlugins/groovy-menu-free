@@ -121,6 +121,29 @@ if ( ! class_exists( 'GroovyMenuStyle' ) ) {
 		}
 
 		/**
+		 * Sanitize scalar or nested values submitted by admin/customizer forms.
+		 *
+		 * @param mixed $value Submitted value.
+		 *
+		 * @return mixed
+		 */
+		protected function sanitizeInputValue( $value ) {
+			if ( is_array( $value ) ) {
+				return array_map( array( $this, 'sanitizeInputValue' ), $value );
+			}
+
+			if ( is_bool( $value ) || is_int( $value ) || is_float( $value ) ) {
+				return $value;
+			}
+
+			if ( is_scalar( $value ) ) {
+				return sanitize_textarea_field( (string) $value );
+			}
+
+			return '';
+		}
+
+		/**
 		 * Get Screenshot of preset
 		 *
 		 * @return bool|mixed
@@ -331,6 +354,41 @@ if ( ! class_exists( 'GroovyMenuStyle' ) ) {
 
 
 		/**
+		 * Accept preview overrides only from an authenticated Customizer request.
+		 *
+		 * @return array
+		 */
+		protected function get_customizer_overrides() {
+			global $wp_customize;
+			if (
+				! isset( $_POST['customized'] ) ||
+				! is_string( $_POST['customized'] ) ||
+				! is_customize_preview() || ! current_user_can( 'customize' ) ||
+				! ( $wp_customize instanceof WP_Customize_Manager )
+			) {
+				return array();
+			}
+			$theme = $wp_customize->get_stylesheet();
+			$valid = false;
+			foreach ( array( 'nonce', 'customize_preview_nonce' ) as $key ) {
+				if ( ! isset( $_REQUEST[ $key ] ) || ! is_string( $_REQUEST[ $key ] ) ) {
+					continue;
+				}
+				$nonce = wp_unslash( $_REQUEST[ $key ] );
+				$valid = wp_verify_nonce( $nonce, 'preview-customize_' . $theme ) ||
+					( 'nonce' === $key && wp_verify_nonce( $nonce, 'save-customize_' . $theme ) );
+				if ( $valid ) {
+					break;
+				}
+			}
+			if ( ! $valid ) {
+				return array();
+			}
+			$values = json_decode( wp_unslash( $_POST['customized'] ), true );
+			return is_array( $values ) ? $values : array();
+		}
+
+		/**
 		 * Serialize config with values for front-end
 		 *
 		 * @param bool $get_all     if need ignore serialize sub-param.
@@ -343,15 +401,14 @@ if ( ! class_exists( 'GroovyMenuStyle' ) ) {
 		public function serialize( $get_all = false, $camelize = true, $get_global = true, $get_storage = true ) {
 			$settings = array();
 
-			if ( isset( $_POST ) && isset( $_POST['wp_customize'] ) ) {
-				$customized = json_decode( stripslashes( $_POST['customized'] ), true );
-				foreach ( $customized as $field => $value ) {
-					$position = stripos( $field, 'groovy-' );
-					if ( false !== $position ) {
-						$field = explode( '--', str_replace( 'groovy-', '', $field ) );
-						$this->set( $field[1], $value );
-					}
+			foreach ( $this->get_customizer_overrides() as $field => $value ) {
+				if ( ! is_string( $field ) || ! preg_match( '/^groovy-[a-z0-9_]+--([a-z0-9_]+)$/D', $field, $matches ) ) {
+					continue;
 				}
+				if ( 'js' === $matches[1] && ! current_user_can( 'unfiltered_html' ) ) {
+					continue;
+				}
+				$this->set( $matches[1], $this->sanitizeInputValue( $value ) );
 			}
 
 			// If the parameter is compiled earlier, it will be restored.
@@ -500,6 +557,17 @@ if ( ! class_exists( 'GroovyMenuStyle' ) ) {
 				if ( 1 === $header_style ) {
 					if ( isset( $settings['showDividerBetweenMenuLinks'] ) && $settings['showDividerBetweenMenuLinks'] ) {
 						$classes_navbar[] = 'gm-navbar--has-divider';
+					}
+
+					if (
+						( isset( $settings['useAltLogoOnSelectedItemState'] ) && $settings['useAltLogoOnSelectedItemState'] ) ||
+						( isset( $settings['openedSubmenuBackgroundScope'] ) && 'selected-item' === $settings['openedSubmenuBackgroundScope'] )
+					) {
+						$classes_navbar[] = 'gm-selected-item-state-enabled';
+					}
+
+					if ( isset( $settings['openedSubmenuBackgroundScope'] ) && 'selected-item' === $settings['openedSubmenuBackgroundScope'] ) {
+						$classes_navbar[] = 'gm-selected-item-background-scope';
 					}
 				}
 
@@ -1000,25 +1068,6 @@ if ( ! class_exists( 'GroovyMenuStyle' ) ) {
 
 			if ( empty( $options['menu_z_index'] ) ) {
 				$options['menu_z_index'] = '9999';
-			}
-
-			if ( defined( 'GROOVY_MENU_LVER' ) && '2' === GROOVY_MENU_LVER ) {
-				$this->lver = true;
-			}
-
-			if ( $this->lver ) {
-				if ( isset( $options['header']['style'] ) &&
-				     in_array( $options['header']['style'], [ 3, 4 ], true )
-				) {
-					$options['header']['style'] = 1;
-				}
-
-				if ( isset( $options['hover_style'] ) &&
-				     in_array( $options['hover_style'], [ '3', '4', '5', '6', '7' ], true )
-				) {
-					$options['hover_style'] = '1';
-				}
-
 			}
 
 			return $options;
